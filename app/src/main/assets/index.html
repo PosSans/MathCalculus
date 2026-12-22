@@ -272,6 +272,8 @@
   }
   #title[hidden] { display: none; }
   #bf { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; border-radius: 0; background: transparent; touch-action: auto; }
+  #title .t-inner, #title #bf { transition: opacity 0.35s ease; }
+  #title.pending .t-inner, #title.pending #bf { opacity: 0; }
   .t-inner {
     position: relative; z-index: 1; height: 100%; max-width: 640px; margin-inline: auto;
     display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px;
@@ -3092,7 +3094,7 @@
   function setMode(m) {
     state.mode = m;
     document.documentElement.setAttribute("data-mode", m);
-    if (m === "deriv" || m === "int") drawRd();
+    if (m === "deriv" || m === "int") drawRd(m);
     document.querySelectorAll(".mode").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); });
     $("extraDeriv").hidden = m !== "deriv";
     $("extraInt").hidden = m !== "int";
@@ -3815,7 +3817,7 @@
     $("library").hidden = !on;
     $("form").hidden = on;
     if (on) document.documentElement.setAttribute("data-lib", ""); else document.documentElement.removeAttribute("data-lib");
-    drawRd();
+    drawRd(on ? "lib" : state.mode);
     if (on) $("result").hidden = true; else if (state.res) $("result").hidden = false;
     $("libBtn").setAttribute("aria-pressed", String(on));
     $("libBtn").textContent = on ? "Back to solver" : "Formulas";
@@ -4032,23 +4034,16 @@
     for (var z = 0; z < (mobile ? 24 : 40); z++) drawStar(c, rnd(0, w), rnd(0, h), rnd(3, 7), rnd(0.3, 0.85), "#D6E8FF", "rgba(80, 150, 255, 0.95)");
   }
 
-  function drawRd() {
-    var w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (!w || !h) return;
-    rdLastW = w;
-    rdCv.width = Math.round(w * dpr); rdCv.height = Math.round(h * dpr);
-    rdCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    rdCtx.clearRect(0, 0, w, h);
-    var mode = document.documentElement.getAttribute("data-mode");
-    if (document.documentElement.hasAttribute("data-lib")) { drawArcane(rdCtx, w, h, w < 520); return; }
+  function renderBackdrop(key, c, w, h) {
+    if (key === "lib") { drawArcane(c, w, h, w < 520); return; }
     var mobile = w < 520, cols = mobile ? 3 : 7, rows = mobile ? 6 : 4, cw = w / cols, ch = h / rows, items = [];
-    if (mode === "int") {
+    if (key === "int") {
       for (var iy = 0; iy < rows; iy++) for (var ix = 0; ix < cols; ix++) {
         items.push({ dragon: (ix + iy) % 2 === 1, x: (ix + 0.5 + rnd(-0.2, 0.2)) * cw, y: (iy + 0.5 + rnd(-0.2, 0.2)) * ch, rot: rnd(-0.5, 0.5), flip: Math.random() < 0.5, alpha: rnd(0.6, 0.9) * (iy === 0 ? 0.4 : 1) });
       }
       var m = Math.min(cw, ch * 1.3);
-      items.forEach(function (it) { if (it.dragon) drawDragon(rdCtx, it.x, it.y, m * 0.66, it.rot, it.alpha, it.flip); else drawSnake(rdCtx, it.x, it.y, m * 0.72, it.rot, it.alpha, it.flip); });
-      for (var q = 0; q < (mobile ? 22 : 36); q++) drawStar(rdCtx, rnd(0, w), rnd(0, h), rnd(3, 7), rnd(0.35, 0.9));
+      items.forEach(function (it) { if (it.dragon) drawDragon(c, it.x, it.y, m * 0.66, it.rot, it.alpha, it.flip); else drawSnake(c, it.x, it.y, m * 0.72, it.rot, it.alpha, it.flip); });
+      for (var q = 0; q < (mobile ? 22 : 36); q++) drawStar(c, rnd(0, w), rnd(0, h), rnd(3, 7), rnd(0.35, 0.9));
       return;
     }
     for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) {
@@ -4056,12 +4051,40 @@
       items.push({ berry: (gx + gy) % 2 === 0, x: (gx + 0.5 + rnd(-0.22, 0.22)) * cw, y: (gy + 0.5 + rnd(-0.22, 0.22)) * ch, size: size, rot: rnd(-0.7, 0.7), alpha: rnd(0.55, 0.85) * (gy === 0 ? 0.4 : 1) });
     }
     items.forEach(function (it) {
-      if (it.berry) drawBerry(rdCtx, it.x, it.y, it.size * 1.05, it.rot, it.alpha);
-      else drawFly({ ctx: rdCtx, x: it.x, y: it.y, size: it.size * 1.3, rot: it.rot, depth: it.alpha, hue: rnd(352, 360), body: "#3A0612" }, rnd(0.65, 0.98));
+      if (it.berry) drawBerry(c, it.x, it.y, it.size * 1.05, it.rot, it.alpha);
+      else drawFly({ ctx: c, x: it.x, y: it.y, size: it.size * 1.3, rot: it.rot, depth: it.alpha, hue: rnd(352, 360), body: "#3A0612" }, rnd(0.65, 0.98));
     });
   }
+
+  var rdCache = {};
+  function backdrop(key) {
+    var w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!w || !h) return null;
+    var e = rdCache[key];
+    if (e && e.w === w && e.h === h) return e;
+    var oc = document.createElement("canvas");
+    oc.width = Math.round(w * dpr); oc.height = Math.round(h * dpr);
+    var c = oc.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderBackdrop(key, c, w, h);
+    return (rdCache[key] = { w: w, h: h, cv: oc });
+  }
+  function drawRd(key) {
+    var de = document.documentElement;
+    key = key || (de.hasAttribute("data-lib") ? "lib" : de.getAttribute("data-mode"));
+    var e = backdrop(key);
+    if (!e) return;
+    rdLastW = e.w;
+    if (rdCv.width !== e.cv.width || rdCv.height !== e.cv.height) { rdCv.width = e.cv.width; rdCv.height = e.cv.height; }
+    rdCtx.setTransform(1, 0, 0, 1, 0, 0);
+    rdCtx.clearRect(0, 0, rdCv.width, rdCv.height);
+    rdCtx.drawImage(e.cv, 0, 0);
+  }
+  function prerenderBackdrops() {
+    ["deriv", "int", "lib"].forEach(function (k, i) { setTimeout(function () { try { backdrop(k); } catch (e) {} }, 700 + i * 800); });
+  }
   window.addEventListener("resize", function () {
-    if ((document.documentElement.hasAttribute("data-lib") || document.documentElement.getAttribute("data-mode") === "deriv" || document.documentElement.getAttribute("data-mode") === "int") && Math.abs(window.innerWidth - rdLastW) > 40) drawRd();
+    if ((document.documentElement.hasAttribute("data-lib") || document.documentElement.getAttribute("data-mode") === "deriv" || document.documentElement.getAttribute("data-mode") === "int") && Math.abs(window.innerWidth - rdLastW) > 40) { rdCache = {}; drawRd(); }
   });
 
   /* ---------- title page with butterflies ---------- */
@@ -4199,9 +4222,16 @@
   }
   function showTitle() {
     titleEl.hidden = false;
+    titleEl.classList.add("pending");
     document.documentElement.style.overflow = "hidden";
     if (mainEl) mainEl.setAttribute("inert", "");
-    startBf();
+    var done = false;
+    function reveal() {
+      if (done) return; done = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { startBf(); titleEl.classList.remove("pending"); prerenderBackdrops(); }); });
+    }
+    function afterLoad() { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(reveal); setTimeout(reveal, 1500); }
+    if (document.readyState === "complete") afterLoad(); else window.addEventListener("load", afterLoad);
     $("titleStart").focus({ preventScroll: true });
   }
   function hideTitle() {
