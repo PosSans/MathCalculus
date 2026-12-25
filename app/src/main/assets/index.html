@@ -481,6 +481,7 @@
         <span class="lab" id="pgMeta"></span>
         <span id="pgCheck" class="badge"></span>
       </div>
+      <p id="pgAgain" class="help" hidden>You have seen every question at this level today, so they are starting again.</p>
       <div id="pgQ" class="math pg-q"></div>
       <div class="pg-actions">
         <button type="button" id="pgShow" class="ghost" aria-expanded="false">Show solution</button>
@@ -2958,7 +2959,16 @@
     var s = (seed >>> 0) || 123456789;
     return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   }
-  var rnd = Math.random;
+  /* own random stream, seeded afresh at every app start (does not rely on Math.random alone) */
+  function entropy() {
+    var n = Date.now() >>> 0;
+    try { var a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); n ^= a[0]; }
+    catch (e) { n ^= (Math.random() * 4294967296) >>> 0; }
+    if (typeof performance !== "undefined") n ^= (performance.now() * 1000) >>> 0;
+    return n >>> 0;
+  }
+  var rnd = mkRng(entropy());
+  for (var warm = 0; warm < 8; warm++) rnd();
   function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
   function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
   function nz(a, b) { var v = 0; while (v === 0) v = ri(a, b); return v; }
@@ -3703,7 +3713,7 @@
     if (!pool) throw new Error("unknown level");
     var last = opts.avoid, p = null, tries = 0;
     while (tries++ < 40) {
-      var t = Math.floor(rnd() * pool.length);
+      var t = opts.template != null ? opts.template : Math.floor(rnd() * pool.length);
       var cand;
       try { cand = pool[t](); } catch (e) { continue; }
       if (!cand || !cand.ok) continue;
@@ -3714,7 +3724,51 @@
     if (!p) throw new Error("could not build a problem");
     return p;
   }
+  /* A problem not yet shown today. store = {get(), set(obj)} keeps the history between app starts.
+     Question types are drawn like a shuffled deck, so one type does not keep coming back.
+     Only when every question at a level has been shown does an old one return (repeated: true). */
+  function shuffled(n) {
+    var a = [], i, j, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function fresh(section, level, store, day) {
+    var h = store.get();
+    if (!h || h.day !== day) h = { day: day, last: h && h.last || {}, seen: {}, deck: {}, done: {} };
+    var key = section + "-" + level, count = (section === "deriv" ? D : I)[level].length;
+    var seen = h.seen[key] || (h.seen[key] = []), done = h.done[key] || (h.done[key] = []);
+    function from(t) {
+      for (var k = 0; k < 25; k++) {
+        var p;
+        try { p = make(section, level, { template: t }); } catch (e) { return null; }
+        if (seen.indexOf(p.text) < 0 && p.text !== h.last[key]) return p;
+      }
+      return null;
+    }
+    function keep(p, repeated) {
+      seen.push(p.text); h.last[key] = p.text; store.set(h);
+      return { p: p, repeated: repeated };
+    }
+    var deck = h.deck[key] || [], refills = 0;
+    while (done.length < count) {
+      if (!deck.length) {
+        if (refills++ > 1) break;
+        deck = shuffled(count).filter(function (t) { return done.indexOf(t) < 0; });
+      }
+      var t = deck.shift(), p = from(t);
+      h.deck[key] = deck;
+      if (p) return keep(p, false);
+      done.push(t);
+    }
+    /* all used: start the level again */
+    seen.length = 0; done.length = 0; h.deck[key] = [];
+    var again = make(section, level, { avoid: h.last[key] });
+    return keep(again, true);
+  }
+
   var api = {
+    fresh: fresh,
     make: function (s, l, o) { return make(s, l, o); },
     seed: function (n) { rnd = mkRng(n); },
     templates: function () { var c = {}; ["deriv", "int"].forEach(function (s) { c[s] = {}; ["easy", "medium", "hard"].forEach(function (l) { c[s][l] = (s === "deriv" ? D : I)[l].length; }); }); return c; },
@@ -3997,7 +4051,7 @@
       setMode(m);
       errEl.hidden = true;
       if (state.sample) {
-        var first = examplesFor(m)[0];
+        var first = freshSample(m);
         input.value = first.f; yEl.value = first.y || ""; if (first.n) ordEl.value = first.n; loEl.value = first.a || ""; hiEl.value = first.b || "";
         ptEl.value = first.p || "0"; dirEl.value = first.d || "both";
         later(function () { solve(readForm(), false); });
@@ -4783,6 +4837,7 @@
     $("pgGen").textContent = p ? "Generate another" : "Generate a problem";
     if (!p) return;
     $("pgMeta").textContent = p.marks + " marks  ·  " + p.kind;
+    $("pgAgain").hidden = !st.repeated;
     var b = $("pgCheck");
     b.className = "badge";
     b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Answer checked';
@@ -4795,9 +4850,32 @@
     $("pgShow").textContent = st.shown ? "Hide solution" : "Show solution";
     $("pgShow").setAttribute("aria-expanded", String(!!st.shown));
   }
+  /* remembers today's questions, also after the app is closed */
+  var pgMemory = null;
+  var pgStore = {
+    get: function () { try { return JSON.parse(localStorage.getItem("pgSeen")) || pgMemory; } catch (e) { return pgMemory; } },
+    set: function (v) { pgMemory = v; try { localStorage.setItem("pgSeen", JSON.stringify(v)); } catch (e) {} }
+  };
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  /* the worked example on the solver screen: also new each time */
+  function freshSample(m) {
+    if (m !== "int" && !(m === "deriv" && state.dtype === "ord")) return examplesFor(m)[0];
+    for (var k = 0; k < 12; k++) {
+      try {
+        var p = PracticeGen.fresh(m, k % 2 ? "medium" : "easy", sampleStore, today()).p, v = p.solve;
+        if (v && v.kind === (m === "int" ? "int" : "deriv") && (m === "int" || v.dtype === "ord")) return v;
+      } catch (e) { break; }
+    }
+    return examplesFor(m)[0];
+  }
+  var sampleMemory = null;
+  var sampleStore = {
+    get: function () { try { return JSON.parse(localStorage.getItem("sampleSeen")) || sampleMemory; } catch (e) { return sampleMemory; } },
+    set: function (v) { sampleMemory = v; try { localStorage.setItem("sampleSeen", JSON.stringify(v)); } catch (e) {} }
+  };
   function pgGenerate() {
     var t = pgState.tab, st = pgState[t];
-    try { st.p = PracticeGen.make(t, st.level, { avoid: st.p ? st.p.text : null }); st.shown = false; }
+    try { var got = PracticeGen.fresh(t, st.level, pgStore, today()); st.p = got.p; st.repeated = got.repeated; st.shown = false; }
     catch (e) { st.p = null; }
     pgDraw();
   }
@@ -5275,7 +5353,7 @@
   var start = "deriv";
   try { var saved = localStorage.getItem("mode"); if (saved === "deriv" || saved === "int") start = saved; } catch (e) {}
   setMode(start);
-  var first = MODES[start].examples[start === "deriv" ? 1 : 0];
+  var first = freshSample(start);
   input.value = first.f; loEl.value = first.a || ""; hiEl.value = first.b || "";
   ptEl.value = first.p || "0"; dirEl.value = first.d || "both";
   showTitle();
