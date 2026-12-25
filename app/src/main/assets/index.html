@@ -133,7 +133,7 @@
   html[data-mode="deriv"] h2, html[data-mode="deriv"] .lab { text-shadow: 0 0 10px rgba(255, 50, 100, 0.45); }
   html[data-mode="deriv"] .panel { border-color: rgba(255, 70, 110, 0.55); box-shadow: 0 0 0 1px rgba(255, 40, 90, 0.12), 0 0 22px rgba(255, 30, 80, 0.22), inset 0 0 24px rgba(255, 30, 80, 0.07); }
   html[data-mode="deriv"] .modes { background: rgba(60, 8, 26, 0.8); box-shadow: 0 0 16px rgba(255, 30, 80, 0.25); }
-  html[data-mode="deriv"] .mode[aria-pressed="true"] { background: #3E0C22; border-color: #FF4D77; color: #FFF; box-shadow: 0 0 14px rgba(255, 50, 100, 0.7), inset 0 0 10px rgba(255, 60, 110, 0.35); text-shadow: 0 0 8px rgba(255, 120, 160, 0.9); }
+  html[data-mode="deriv"] .mode[aria-pressed="true"], html[data-mode="deriv"] .pg-tab[aria-pressed="true"] { background: #3E0C22; border-color: #FF4D77; color: #FFF; box-shadow: 0 0 14px rgba(255, 50, 100, 0.7), inset 0 0 10px rgba(255, 60, 110, 0.35); text-shadow: 0 0 8px rgba(255, 120, 160, 0.9); }
   html[data-mode="deriv"] input[type="text"], html[data-mode="deriv"] select { border-color: #8A1A38; background: #1A0510; }
   html[data-mode="deriv"] input[type="text"]:focus, html[data-mode="deriv"] select:focus { outline: none; border-color: #FF4D77; box-shadow: 0 0 0 1px #FF4D77, 0 0 16px rgba(255, 50, 100, 0.65); }
   html[data-mode="deriv"] .key { border-color: #8A1A38; background: #2A0A18; box-shadow: 0 0 8px rgba(255, 30, 80, 0.15); }
@@ -182,7 +182,7 @@
   html[data-mode="int"] h2, html[data-mode="int"] .lab { text-shadow: 0 0 10px rgba(50, 255, 150, 0.4); }
   html[data-mode="int"] .panel { border-color: rgba(50, 220, 140, 0.5); box-shadow: 0 0 0 1px rgba(40, 230, 140, 0.12), 0 0 22px rgba(30, 220, 130, 0.2), inset 0 0 24px rgba(30, 220, 130, 0.06); }
   html[data-mode="int"] .modes { background: rgba(6, 44, 26, 0.8); box-shadow: 0 0 16px rgba(30, 220, 130, 0.22); }
-  html[data-mode="int"] .mode[aria-pressed="true"] { background: #0B3A22; border-color: #3DF0A0; color: #FFF; box-shadow: 0 0 14px rgba(50, 240, 150, 0.65), inset 0 0 10px rgba(60, 240, 160, 0.3); text-shadow: 0 0 8px rgba(130, 255, 190, 0.9); }
+  html[data-mode="int"] .mode[aria-pressed="true"], html[data-mode="int"] .pg-tab[aria-pressed="true"] { background: #0B3A22; border-color: #3DF0A0; color: #FFF; box-shadow: 0 0 14px rgba(50, 240, 150, 0.65), inset 0 0 10px rgba(60, 240, 160, 0.3); text-shadow: 0 0 8px rgba(130, 255, 190, 0.9); }
   html[data-mode="int"] input[type="text"], html[data-mode="int"] select { border-color: #1E7A4A; background: #03180D; }
   html[data-mode="int"] input[type="text"]:focus, html[data-mode="int"] select:focus { outline: none; border-color: #3DF0A0; box-shadow: 0 0 0 1px #3DF0A0, 0 0 16px rgba(50, 240, 150, 0.6); }
   html[data-mode="int"] .key { border-color: #1E7A4A; background: #0A2C1B; box-shadow: 0 0 8px rgba(30, 220, 130, 0.14); }
@@ -401,7 +401,6 @@
   .pg-ans { font-size: 1.25rem; line-height: 1.9; overflow-wrap: anywhere; margin: 2px 0 4px; }
   .pg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   #pgNote { margin: 6px 0 0; }
-  html[data-pg] .pg-tab { min-height: 42px; border: 1px solid transparent; border-radius: 9px; background: transparent; font-weight: 600; font-size: 0.95rem; color: var(--muted); }
   .pg-tab { min-height: 42px; border: 1px solid transparent; border-radius: 9px; background: transparent; font-weight: 600; font-size: 0.95rem; color: var(--muted); }
   .pg-tab[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--fg); }
   html[data-pg] #pgBtn { border-color: var(--accent); color: var(--fg); }
@@ -3569,158 +3568,77 @@
     return { q: ["Prove that ", INT("0", "1", "x(1 - x)^n dx"), M(" = 1/((n + 1)(n + 2))"), ", and find its value when ", M("n = " + n), "."], steps: steps, answer: "1/" + (n + 1) * (n + 2), note: null, solve: null, ok: ok, marks: 4 };
   });
 
-  /* ---- differential equations ---- */
+  /* ---- differential equations: homogeneous only (put y = vx), as the user asked ---- */
   function deProb(q, steps, answer, ok, marks) { return { q: q, steps: steps, answer: answer, note: null, solve: null, ok: ok, marks: marks }; }
-  I.hard.push(function () {                                           /* DE-04 */
-    var k = pick([2, 2, 4, 6, 3]);
-    var C = [0.7, -1.3];
-    var ok = C.every(function (c) { return [0.5, 1.0, 1.9].every(function (x) { var y = function (u) { return ((k / 2) * Math.pow(Math.sin(u), 2) + c) / Math.sin(u); }; return close(d1(y, x) + y(x) / Math.tan(x), k * Math.cos(x), 1e-4); }); });
-    var rhs = k % 2 === 0 ? (k / 2 === 1 ? "sin^2(x)" : (k / 2) + " sin^2(x)") : "(" + k + "/2) sin^2(x)";
-    var steps = [
-      "Compare with dy/dx + Py = Q: P = cot x and Q = " + k + " cos x",
-      "Integrating factor: IF = e^(∫cot x dx) = e^(log sin x) = sin x",
-      "Multiply through by the integrating factor: d/dx (y sin x) = " + k + " sin x cos x",
-      "Integrate both sides: y sin x = " + k + " integral of sin x cos x dx = " + rhs + " + C"
-    ];
-    return deProb(["Solve: ", M("dy/dx + y cot(x) = " + k + " cos(x)"), "."], steps, "y sin x = " + rhs + " + C", ok, 4);
+  /* F(x, y) = C solves dy/dx = f(x, y) when -Fx/Fy equals f */
+  function implicitOk(F, f, pts) {
+    var h = 1e-5;
+    return pts.every(function (p) {
+      var x = p[0], y = p[1], Fx = (F(x + h, y) - F(x - h, y)) / (2 * h), Fy = (F(x, y + h) - F(x, y - h)) / (2 * h);
+      return close(-Fx / Fy, f(x, y), 1e-4);
+    });
+  }
+  var PTS = [[2, 0.5], [3, 1], [1.5, 0.4], [2.5, -0.7]];
+  function homog(eq, first, rest, answer, ok) {
+    var steps = ["The equation is homogeneous: " + first + ". Put y = vx, so dy/dx = v + x dv/dx"].concat(rest);
+    return deProb(["Solve: ", M(eq), "."], steps, answer, ok, 4);
+  }
+  I.hard.push(function () {                                           /* DE-06 */
+    return homog("(x^2 - y^2) dx + 2xy dy = 0", "dy/dx = (y^2 - x^2)/(2xy)", [
+      "Substitute: v + x dv/dx = (v^2 - 1)/(2v), so x dv/dx = -(1 + v^2)/(2v)",
+      "Separate the variables: (2v dv)/(1 + v^2) = -dx/x",
+      "Integrate: log(1 + v^2) = -log x + log C, so x(1 + v^2) = C",
+      "Put v = y/x back: x^2 + y^2 = C x"
+    ], "x^2 + y^2 = C x", implicitOk(function (x, y) { return (x * x + y * y) / x; }, function (x, y) { return (y * y - x * x) / (2 * x * y); }, PTS));
   });
-  I.hard.push(function () {                                           /* DE-05 */
-    var n = ri(2, 5);
-    var ok = [0.8, -1.4].every(function (c) { return [0.6, 1.2, 2.2].every(function (x) { var y = function (u) { return (Math.pow(u, n + 1) / (n + 1) + c) / u; }; return close(x * d1(y, x) + y(x), Math.pow(x, n), 1e-4); }); });
-    var steps = [
-      "Divide by x to reach the standard form: dy/dx + (1/x) y = x^" + (n - 1),
-      "Integrating factor: IF = e^(∫(1/x) dx) = e^(log x) = x",
-      "Multiply through: d/dx (xy) = x * x^" + (n - 1) + " = x^" + n,
-      "Integrate: x y = x^" + (n + 1) + "/" + (n + 1) + " + C"
-    ];
-    return deProb(["Solve: ", M("x (dy/dx) + y = x^" + n), "."], steps, "x y = x^" + (n + 1) + "/" + (n + 1) + " + C", ok, 4);
+  I.hard.push(function () {
+    var k = pick([1, 3, 4, 5]), m = k - 2;
+    var lhs = m === -1 ? "x^2 - y^2" : "x^2 + " + (m === 1 ? "" : m) + "y^2";
+    var res = lhs + " = C " + (m + 2 === 1 ? "x" : "x^" + (m + 2));
+    var rhs = k === 1 ? "x^2 + y^2" : "x^2 + " + k + "y^2";
+    var sep = "(2v dv)/(1 " + (m === -1 ? "- " : "+ " + (m === 1 ? "" : m)) + "v^2) = dx/x";
+    var one = "1 " + (m === -1 ? "- " : "+ " + (m === 1 ? "" : m)) + "v^2";
+    var xm = m === -1 ? "C/x" : (m === 1 ? "C x" : "C x^" + m);
+    return homog("2xy (dy/dx) = " + rhs, "dy/dx = (" + rhs + ")/(2xy)", [
+      "Substitute: v + x dv/dx = (1 + " + (k === 1 ? "" : k) + "v^2)/(2v), so x dv/dx = (" + one + ")/(2v)",
+      "Separate the variables: " + sep,
+      "Integrate: " + (m === -1 ? "-log(1 - v^2)" : m === 1 ? "log(1 + v^2)" : "(1/" + m + ") log(" + one + ")") + " = log x + log k, so " + one + " = " + xm,
+      "Put v = y/x back and multiply by x^2: " + res
+    ], res, implicitOk(function (x, y) { return (x * x + m * y * y) / Math.pow(x, m + 2); }, function (x, y) { return (x * x + k * y * y) / (2 * x * y); }, PTS));
   });
-  I.hard.push(function () {                                           /* DE-11 */
-    var t = pick([["pi/3", PI / 3, "2", 2], ["pi/4", PI / 4, "sqrt(2)", Math.SQRT2], ["pi/6", PI / 6, "2/sqrt(3)", 2 / Math.sqrt(3)]]);
-    var c0 = Math.cos(t[1]);
-    var y = function (x) { return Math.cos(x) - Math.cos(x) * Math.cos(x) / c0; };
-    var ok = [0.3, 0.8, 1.2].every(function (x) { return close(d1(y, x) + 2 * y(x) * Math.tan(x), Math.sin(x), 1e-4); }) && close(y(t[1]), 0, 1e-9);
-    var coef = t[2];
-    var steps = [
-      "Compare with dy/dx + Py = Q: P = 2 tan x and Q = sin x",
-      "Integrating factor: IF = e^(2∫tan x dx) = e^(2 log sec x) = sec^2 x",
-      "Multiply through: d/dx (y sec^2 x) = sin x sec^2 x = sec x tan x",
-      "Integrate: y sec^2 x = sec x + C, so y = cos x + C cos^2 x",
-      "Use y = 0 when x = " + t[0] + ": 0 = cos(" + t[0] + ") + C cos^2(" + t[0] + "), so C = -1/cos(" + t[0] + ") = -" + coef,
-      "Particular solution: y = cos x - " + coef + " cos^2 x"
-    ];
-    return deProb(["Solve: ", M("dy/dx + 2y tan(x) = sin(x)"), ", given that ", M("y = 0"), " when ", M("x = " + t[0]), "."], steps, "y = cos x - " + coef + " cos^2 x", ok, 4);
+  I.hard.push(function () {
+    return homog("x^2 (dy/dx) = x^2 + xy + y^2", "dy/dx = 1 + y/x + (y/x)^2", [
+      "Substitute: v + x dv/dx = 1 + v + v^2, so x dv/dx = 1 + v^2",
+      "Separate the variables: dv/(1 + v^2) = dx/x",
+      "Integrate: tan^-1(v) = log x + C",
+      "Put v = y/x back: tan^-1(y/x) = log x + C"
+    ], "tan^-1(y/x) = log x + C", implicitOk(function (x, y) { return Math.atan(y / x) - Math.log(x); }, function (x, y) { return 1 + y / x + (y * y) / (x * x); }, PTS));
   });
-  I.hard.push(function () {                                           /* DE-10 */
-    var k = pick([1, 1, 2, 3]);
-    var cc = -Math.exp(k * 0.9) / k - 1, yy = function (u) { return -Math.log(-(Math.exp(k * u) / k + cc)); };
-    var ok = [0.1, 0.4, 0.8].every(function (x) { return close(d1(yy, x), Math.exp(k * x + yy(x)), 1e-4); });
-    var kx = k === 1 ? "x" : k + "x";
-    var steps = [
-      "Write e^(" + kx + " + y) = e^(" + kx + ") e^y and separate the variables: e^(-y) dy = e^(" + kx + ") dx",
-      "Integrate both sides: -e^(-y) = " + (k === 1 ? "e^x" : "e^(" + kx + ")/" + k) + " + C"
-    ];
-    return deProb(["Solve: ", M("dy/dx = e^(" + kx + " + y)"), "."], steps, "-e^(-y) = " + (k === 1 ? "e^x" : "e^(" + kx + ")/" + k) + " + C", ok, 4);
+  I.hard.push(function () {
+    var k = pick([1, 2, 3]), kt = k === 1 ? "" : k;
+    var res = "-x/y = " + (k === 1 ? "log x" : k + " log x") + " + C";
+    return homog("x^2 (dy/dx) = " + kt + "y^2 + xy", "dy/dx = " + kt + "(y/x)^2 + y/x", [
+      "Substitute: v + x dv/dx = " + kt + "v^2 + v, so x dv/dx = " + kt + "v^2",
+      "Separate the variables: dv/v^2 = " + k + " dx/x",
+      "Integrate: -1/v = " + (k === 1 ? "log x" : k + " log x") + " + C",
+      "Put v = y/x back: " + res
+    ], res, implicitOk(function (x, y) { return -x / y - k * Math.log(x); }, function (x, y) { return (k * y * y + x * y) / (x * x); }, PTS));
   });
-  I.hard.push(function () {                                           /* DE-07 */
-    var ok = [0.4, -0.9].every(function (c) { return [0.2, 0.5, 0.9].every(function (x) { var y = function (u) { return Math.tan(Math.atan(u) + c); }; return close(d1(y, x), (1 + y(x) * y(x)) / (1 + x * x), 1e-4); }); });
-    var steps = [
-      "Separate the variables: dy/(1 + y^2) = dx/(1 + x^2)",
-      "Integrate both sides: tan^-1(y) = tan^-1(x) + C"
-    ];
-    return deProb(["Solve: ", M("dy/dx = (1 + y^2)/(1 + x^2)"), "."], steps, "tan^-1(y) = tan^-1(x) + C", ok, 4);
+  I.hard.push(function () {
+    return homog("(x - y) (dy/dx) = x + y", "dy/dx = (x + y)/(x - y)", [
+      "Substitute: v + x dv/dx = (1 + v)/(1 - v), so x dv/dx = (1 + v^2)/(1 - v)",
+      "Separate the variables: ((1 - v) dv)/(1 + v^2) = dx/x",
+      "Integrate: tan^-1(v) - (1/2) log(1 + v^2) = log x + C",
+      "Put v = y/x back: tan^-1(y/x) = (1/2) log(x^2 + y^2) + C"
+    ], "tan^-1(y/x) = (1/2) log(x^2 + y^2) + C", implicitOk(function (x, y) { return Math.atan(y / x) - 0.5 * Math.log(x * x + y * y); }, function (x, y) { return (x + y) / (x - y); }, PTS));
   });
-  I.hard.push(function () {                                           /* DE-06 and a variant */
-    var sign = rnd() < 0.5;
-    var y, ok, q, steps, ans;
-    if (sign) {  /* (x^2 - y^2) dx + 2xy dy = 0  ->  x^2 + y^2 = C x */
-      ok = [3, 5].every(function (C) { return [0.5, 1, 2].every(function (x) { if (C * x - x * x <= 0) return true; var yy = function (u) { return Math.sqrt(C * u - u * u); }; return close((x * x - yy(x) * yy(x)) + 2 * x * yy(x) * d1(yy, x), 0, 1e-3); }); });
-      q = ["Solve: ", M("(x^2 - y^2) dx + 2xy dy = 0"), "."]; ans = "x^2 + y^2 = C x";
-      steps = [
-        "The equation is homogeneous: dy/dx = (y^2 - x^2)/(2xy). Put y = vx, so dy/dx = v + x dv/dx",
-        "Substitute: v + x dv/dx = (v^2 - 1)/(2v), so x dv/dx = (v^2 - 1)/(2v) - v = -(1 + v^2)/(2v)",
-        "Separate the variables: 2v dv/(1 + v^2) = -dx/x",
-        "Integrate: log(1 + v^2) = -log x + log C, so x(1 + v^2) = C",
-        "Put v = y/x back: x(1 + y^2/x^2) = C, so x^2 + y^2 = C x"
-      ];
-    } else {     /* (x^2 + y^2) dx - 2xy dy = 0 -> x^2 - y^2 = C x */
-      ok = [3, 5].every(function (C) { return [3, 4, 6].every(function (x) { var yy = function (u) { return Math.sqrt(u * u - C * u); }; if (x * x - C * x <= 0.01) return true; return close((x * x + yy(x) * yy(x)) - 2 * x * yy(x) * d1(yy, x), 0, 1e-3); }); });
-      q = ["Solve: ", M("(x^2 + y^2) dx - 2xy dy = 0"), "."]; ans = "x^2 - y^2 = C x";
-      steps = [
-        "The equation is homogeneous: dy/dx = (x^2 + y^2)/(2xy). Put y = vx, so dy/dx = v + x dv/dx",
-        "Substitute: v + x dv/dx = (1 + v^2)/(2v), so x dv/dx = (1 + v^2)/(2v) - v = (1 - v^2)/(2v)",
-        "Separate the variables: 2v dv/(1 - v^2) = dx/x",
-        "Integrate: -log(1 - v^2) = log x + log k, so x(1 - v^2) = C",
-        "Put v = y/x back: x(1 - y^2/x^2) = C, so x^2 - y^2 = C x"
-      ];
-    }
-    return deProb(q, steps, ans, ok, 4);
-  });
-  I.hard.push(function () {                                           /* DE-02 */
-    var ok = [0.6, -1.1].every(function (c) { return [0.3, 0.9, 1.7].every(function (x) { var y = function (u) { return 0.5 * Math.exp(Math.atan(u)) + c * Math.exp(-Math.atan(u)); }; return close((1 + x * x) * d1(y, x) + y(x), Math.exp(Math.atan(x)), 1e-4); }); });
-    var steps = [
-      "Divide by (1 + x^2): dy/dx + y/(1 + x^2) = e^(tan^-1 x)/(1 + x^2)",
-      "Integrating factor: IF = e^(∫P dx) with P = 1/(1 + x^2), so IF = e^(tan^-1 x)",
-      "Multiply through: d/dx (y e^(tan^-1 x)) = e^(2 tan^-1 x)/(1 + x^2)",
-      "Put t = tan^-1 x, dt = dx/(1 + x^2): integral of e^(2t) dt = (1/2) e^(2t) + C",
-      "So y e^(tan^-1 x) = (1/2) e^(2 tan^-1 x) + C"
-    ];
-    return deProb(["Solve: ", M("(1 + x^2)(dy/dx) + y = e^(tan^-1 x)"), "."], steps, "y e^(tan^-1 x) = (1/2) e^(2 tan^-1 x) + C", ok, 4);
-  });
-  I.hard.push(function () {                                           /* DE-01 */
-    var ok = [0.5, -0.8].every(function (c) { return [0.3, 1.0, 2.0].every(function (yv) { var x = function (v) { return Math.atan(v) - 1 + c * Math.exp(-Math.atan(v)); }; return close((1 + yv * yv) * d1(x, yv), Math.atan(yv) - x(yv), 1e-4); }); });
-    var steps = [
-      "Write it as a linear equation in x: dx/dy + x/(1 + y^2) = tan^-1(y)/(1 + y^2)",
-      "Integrating factor: IF = e^(∫dy/(1 + y^2)) = e^(tan^-1 y)",
-      "Multiply through: d/dy (x e^(tan^-1 y)) = tan^-1(y) e^(tan^-1 y)/(1 + y^2)",
-      "Put t = tan^-1 y: integral of t e^t dt = (t - 1) e^t + C",
-      "So x e^(tan^-1 y) = (tan^-1 y - 1) e^(tan^-1 y) + C, that is x = tan^-1(y) - 1 + C e^(-tan^-1 y)"
-    ];
-    return deProb(["Solve: ", M("(1 + y^2) dx = (tan^-1(y) - x) dy"), "."], steps, "x = tan^-1(y) - 1 + C e^(-tan^-1 y)", ok, 6);
-  });
-  I.hard.push(function () {                                           /* DE-08 */
-    var ok = [0.9, -2].every(function (c) { return [1.5, 2.5, 4].every(function (x) { var y = function (u) { return (-(2 / u) * (Math.log(u) + 1) + c) / Math.log(u); }; return close(x * Math.log(x) * d1(y, x) + y(x), (2 / x) * Math.log(x), 1e-4); }); });
-    var steps = [
-      "Divide by x log x: dy/dx + y/(x log x) = 2/x^2",
-      "Integrating factor: IF = e^(∫P dx) with P = 1/(x log x), so IF = e^(log log x) = log x",
-      "Multiply through: d/dx (y log x) = (2 log x)/x^2",
-      "Integrate by parts: integral of (2 log x)/x^2 dx = -(2/x) log x + 2 (integral of 1/x^2 dx) = -(2/x) log x - 2/x",
-      "So y log x = -(2/x)(log x + 1) + C"
-    ];
-    return deProb(["Solve: ", M("x log x (dy/dx) + y = (2/x) log x"), "."], steps, "y log x = -(2/x)(log x + 1) + C", ok, 4);
-  });
-  I.hard.push(function () {                                           /* DE-12 (the dataset's printed answer is wrong; this one is checked) */
-    var y = function (x) { return Math.log((2 * x + 1) / (x + 1)); };
-    var ok = [0, 0.5, 2, 4].every(function (x) { return close((x + 1) * d1(y, x), 2 * Math.exp(-y(x)) - 1, 1e-4); }) && close(y(0), 0, 1e-12);
-    var steps = [
-      "Separate the variables: dy/(2e^(-y) - 1) = dx/(x + 1). Multiply the left side by e^y: e^y dy/(2 - e^y) = dx/(x + 1)",
-      "Integrate: -log|2 - e^y| = log|x + 1| + log k, so (2 - e^y)(x + 1) = C",
-      "Use y = 0 when x = 0: (2 - 1)(1) = C, so C = 1",
-      "Then 2 - e^y = 1/(x + 1), so e^y = 2 - 1/(x + 1) = (2x + 1)/(x + 1)"
-    ];
-    return deProb(["Solve: ", M("(x + 1)(dy/dx) = 2e^(-y) - 1"), ", given that ", M("y = 0"), " when ", M("x = 0"), "."], steps, "e^y = (2x + 1)/(x + 1)", ok, 4);
-  });
-  I.hard.push(function () {                                           /* DE-03 */
-    var steps = [
-      "Since dx/dy appears, rewrite with dy/dx: dy/dx = (e^(-2 sqrt x) - y)/sqrt x",
-      "Standard form dy/dx + Py = Q: dy/dx + y/sqrt(x) = e^(-2 sqrt x)/sqrt x, so P = 1/sqrt(x)",
-      "Integrating factor: IF = e^(∫x^(-1/2) dx) = e^(2 sqrt x)"
-    ];
-    var ok = close(d1(function (x) { return 2 * Math.sqrt(x); }, 2.3), 1 / Math.sqrt(2.3), 1e-6);
-    return deProb(["Find the integrating factor of ", M("(e^(-2 sqrt(x))/sqrt(x) - y/sqrt(x))(dx/dy) = 1"), "."], steps, "IF = e^(2*sqrt(x))", ok, 2);
-  });
-  I.hard.push(function () {                                           /* DE-09 */
-    var ord = ri(1, 3), p = ri(1, 3), q = ri(1, 3);
-    var hi = ord === 1 ? "dy/dx" : "d^" + ord + "y/dx^" + ord;
-    var lo = ord === 1 ? "d^2y/dx^2" : (ord === 2 ? "dy/dx" : "d^2y/dx^2");
-    var f = ord === 1 ? "(dy/dx)^" + p + " + y^" + q : "(" + hi + ")^" + p + " + (" + lo + ")^" + q + " + y";
-    var rhs = pick(["sin(x)", "e^x", "x^2"]);
-    var eq = f.replace("^1", "") + " = " + rhs;
-    var steps = [
-      "Order: the order of the highest derivative in the equation is " + ord,
-      "Degree: the power of that highest derivative, " + hi + ", once the equation is a polynomial in the derivatives, is " + p
-    ];
-    return deProb(["Find the order and degree of ", M(eq), "."], steps, "Order = " + ord + ", Degree = " + p, true, 2);
+  I.hard.push(function () {
+    return homog("x (dy/dx) = y + x tan(y/x)", "dy/dx = y/x + tan(y/x)", [
+      "Substitute: v + x dv/dx = v + tan v, so x dv/dx = tan v",
+      "Separate the variables: cot v dv = dx/x",
+      "Integrate: log(sin v) = log x + log C, so sin v = C x",
+      "Put v = y/x back: sin(y/x) = C x"
+    ], "sin(y/x) = C x", implicitOk(function (x, y) { return Math.sin(y / x) / x; }, function (x, y) { return y / x + Math.tan(y / x); }, PTS));
   });
 
   /* ---------- public API ---------- */
