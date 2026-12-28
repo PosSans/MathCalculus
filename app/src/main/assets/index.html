@@ -440,6 +440,64 @@
     box-shadow: 0 0 16px rgba(128, 128, 128, 0.2); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 32%, transparent), inset 0 0 20px color-mix(in srgb, var(--accent) 14%, transparent); }
   .d5-entry:active { transform: translateY(1px); }
   .d5-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  
+  /* ===== 3D Mania (3D geometry): its own screens, gold constellation theme ===== */
+  .t-next { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #FFC861; background: rgba(40, 24, 2, 0.82); color: #FFD98A; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 18px rgba(255, 186, 60, 0.45); }
+  .t-next:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  html[data-m3] body { background: #120B02 !important; color: #FFF4DC; color-scheme: dark; }
+  html[data-m3] main.wrap, html[data-m3] #title, html[data-m3] #rdbg, html[data-m3] #daily { display: none !important; }
+  #mania { --fg: #FFF4DC; --muted: #D8BF8C; --line: #5A4113; --accent: #FFC861; --surface: rgba(36, 23, 4, 0.9); position: relative; z-index: 0; max-width: 640px; margin-inline: auto; min-width: 0; min-height: calc(100vh - 40px); color: var(--fg); font-family: var(--font-body); }
+  #mania::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22480%22%20height%3D%22860%22%20viewBox%3D%220%200%20480%20860%22%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22573%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22601%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22411%22%20cy%3D%22524%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22314%22%20cy%3D%22812%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22310%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22829%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22463%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%227%22%20cy%3D%22851%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%22194%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%22796%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22225%22%20cy%3D%22605%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22119%22%20cy%3D%22655%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%222%22%20cy%3D%22678%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22284%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22477%22%20cy%3D%22860%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22322%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%2230%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22110%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22433%22%20cy%3D%22297%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%22701%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2253%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22362%22%20cy%3D%22406%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22289%22%20cy%3D%22644%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22344%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2215%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22252%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22476%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22349%22%20cy%3D%22572%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22195%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22329%22%20cy%3D%22392%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%22217%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22442%22%20cy%3D%22822%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%22191%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22590%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%22218%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%22791%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22197%22%20cy%3D%2275%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22596%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22307%22%20cy%3D%22377%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22232%22%20cy%3D%22130%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%22395%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%22318%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22127%22%20cy%3D%22742%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22378%22%20cy%3D%22644%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22494%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%22106%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22261%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22401%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22610%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22266%22%20cy%3D%22179%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22490%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%22208%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%22421%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2247%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22543%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22141%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22336%22%20cy%3D%22750%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2218%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22358%22%20cy%3D%22319%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22306%22%20cy%3D%22651%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%22748%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2274%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22279%22%20cy%3D%22376%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22377%22%20cy%3D%22720%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2286%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22446%22%20cy%3D%22427%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22293%22%20cy%3D%2214%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22298%22%20cy%3D%2212%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22654%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22426%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22478%22%20cy%3D%22752%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22858%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%22526%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22307%22%20cy%3D%2289%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%22715%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22629%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22458%22%20cy%3D%2211%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22694%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%22771%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22476%22%20cy%3D%22452%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%22414%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22441%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22196%22%20cy%3D%22224%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%22137%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22428%22%20cy%3D%2241%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22173%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22241%22%20cy%3D%22281%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%22640%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22161%22%20cy%3D%22733%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22848%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22446%22%20cy%3D%22622%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22362%22%20cy%3D%22287%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22810%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%22414%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22787%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22398%22%20cy%3D%22144%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%22457%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22670%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22202%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22182%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22731%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22278%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22357%22%20cy%3D%22532%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22434%22%20cy%3D%22810%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22739%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22464%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22454%22%20cy%3D%226%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22291%22%20cy%3D%22668%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%22666%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22369%22%20cy%3D%22837%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22399%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22809%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22465%22%20cy%3D%22735%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22258%22%20cy%3D%2284%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%22563%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22249%22%20cy%3D%2229%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%22819%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22272%22%20cy%3D%22343%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22528%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22296%22%20cy%3D%22705%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22539%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22287%22%20cy%3D%22654%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22263%22%20cy%3D%22573%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22343%22%20cy%3D%22390%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22435%22%20cy%3D%22144%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%22205%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22515%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22193%22%20cy%3D%2228%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22469%22%20cy%3D%22410%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22707%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22476%22%20cy%3D%22551%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22471%22%20cy%3D%22819%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22484%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22173%22%20cy%3D%22444%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22111%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22316%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22359%22%20cy%3D%22797%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2299%22%20cy%3D%22159%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22351%22%20cy%3D%22290%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22181%22%20cy%3D%22250%22%20r%3D%221.4%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22748%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22319%22%20cy%3D%22256%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22271%22%20cy%3D%22447%22%20r%3D%220.6%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22423%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22646%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22555%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22468%22%20cy%3D%22758%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22161%22%20cy%3D%22617%22%20r%3D%221%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%22796%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22245%22%20r%3D%220.8%22%20fill%3D%22%23FFDFA0%22%20fill-opacity%3D%220.7%22/%3E%3Cpath%20d%3D%22M381%2087L331%2052M381%2087L381%20164M381%2087L453%2063M331%2052L331%20129M331%2052L403%2028M381%20164L331%20129M381%20164L453%20140M331%20129L403%20105M453%2063L403%2028M453%2063L453%20140M403%2028L403%20105M453%20140L403%20105%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%2287%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%2252%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%2252%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%22164%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%22164%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%22129%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%22129%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%2263%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%2263%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%2228%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22140%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22140%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%22105%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%22105%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M80%20308L17%20261M80%20308L44%20351M80%20308L107%20279M17%20261L44%20351M17%20261L107%20279M44%20351L107%20279%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22308%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22308%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%22261%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%22261%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22351%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22351%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%22279%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%22279%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M469%20460L430%20509M469%20460L430%20431M469%20460L409%20451M469%20460L451%20489M391%20480L430%20509M391%20480L430%20431M391%20480L409%20451M391%20480L451%20489M430%20509L409%20451M430%20509L451%20489M430%20431L409%20451M430%20431L451%20489%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22469%22%20cy%3D%22460%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22469%22%20cy%3D%22460%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22391%22%20cy%3D%22480%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22391%22%20cy%3D%22480%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22509%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22509%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22431%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22431%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22409%22%20cy%3D%22451%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22409%22%20cy%3D%22451%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22451%22%20cy%3D%22489%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22451%22%20cy%3D%22489%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M105%20674L70%20757M105%20674L70%20643M105%20674L16%20683M105%20674L124%20717M35%20726L70%20757M35%20726L70%20643M35%20726L16%20683M35%20726L124%20717M70%20757L16%20683M70%20757L124%20717M70%20643L16%20683M70%20643L124%20717%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%22674%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%22674%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%22726%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%22726%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22757%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22757%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22643%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22643%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%22683%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%22683%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22717%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22717%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M389%20751L321%20735M389%20751L389%20818M389%20751L423%20719M321%20735L321%20801M321%20735L355%20702M389%20818L321%20801M389%20818L423%20785M321%20801L355%20769M423%20719L355%20702M423%20719L423%20785M355%20702L355%20769M423%20785L355%20769%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22389%22%20cy%3D%22751%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22389%22%20cy%3D%22751%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22735%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22735%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22389%22%20cy%3D%22818%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22389%22%20cy%3D%22818%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22801%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22801%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22423%22%20cy%3D%22719%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22423%22%20cy%3D%22719%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22702%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22702%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22423%22%20cy%3D%22785%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22423%22%20cy%3D%22785%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22769%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22769%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M237%2049L228%2034M237%2049L263%2070M237%2049L272%2022M228%2034L263%2070M228%2034L272%2022M263%2070L272%2022%22%20stroke%3D%22%23E8B04A%22%20stroke-opacity%3D%22.34%22%20stroke-width%3D%221%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22237%22%20cy%3D%2249%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22237%22%20cy%3D%2249%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%2234%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22263%22%20cy%3D%2270%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22263%22%20cy%3D%2270%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Ccircle%20cx%3D%22272%22%20cy%3D%2222%22%20r%3D%227%22%20fill%3D%22%23FFC861%22%20fill-opacity%3D%22.14%22/%3E%3Ccircle%20cx%3D%22272%22%20cy%3D%2222%22%20r%3D%222.4%22%20fill%3D%22%23FFE7B0%22/%3E%3Cpath%20d%3D%22M150%20173Q150%20180%20157%20180Q150%20180%20150%20187Q150%20180%20143%20180Q150%20180%20150%20173Z%22%20fill%3D%22%23FFE7B0%22%20fill-opacity%3D%22.8%22/%3E%3Cpath%20d%3D%22M300%20323Q300%20330%20307%20330Q300%20330%20300%20337Q300%20330%20293%20330Q300%20330%20300%20323Z%22%20fill%3D%22%23FFE7B0%22%20fill-opacity%3D%22.8%22/%3E%3Cpath%20d%3D%22M120%20513Q120%20520%20127%20520Q120%20520%20120%20527Q120%20520%20113%20520Q120%20520%20120%20513Z%22%20fill%3D%22%23FFE7B0%22%20fill-opacity%3D%22.8%22/%3E%3Cpath%20d%3D%22M330%20603Q330%20610%20337%20610Q330%20610%20330%20617Q330%20610%20323%20610Q330%20610%20330%20603Z%22%20fill%3D%22%23FFE7B0%22%20fill-opacity%3D%22.8%22/%3E%3Cpath%20d%3D%22M440%20243Q440%20250%20447%20250Q440%20250%20440%20257Q440%20250%20433%20250Q440%20250%20440%20243Z%22%20fill%3D%22%23FFE7B0%22%20fill-opacity%3D%22.8%22/%3E%3C/svg%3E") center / cover, radial-gradient(ellipse at 50% 0%, #4A3008, #1E1303 55%, #0D0801); }
+  #mania h2, #mania h3 { margin: 0; font-family: "Cinzel", var(--font-head), serif; font-weight: 600; }
+  #mania button, #mania select, #mania input { font-family: var(--font-body); }
+  #mania button { cursor: pointer; }
+  #mania button:focus-visible, #mania select:focus-visible, #mania input:focus-visible { outline: 2px solid #FFE7B0; outline-offset: 2px; }
+  .m3-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .m3-arrow { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid var(--accent); background: var(--surface); color: #FFD98A; display: grid; place-items: center; }
+  #m3Home { min-height: calc(100vh - 40px); }
+  .m3-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 24px; }
+  .m3-hero p { margin: 0; max-width: 34ch; line-height: 1.55; color: var(--muted); }
+  #mania .m3-hero h2 { font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1.05; color: #FFE7B0; text-shadow: 0 0 24px rgba(255, 180, 50, 0.6); }
+  .m3-eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .m3-big { min-height: 54px; width: min(100%, 300px); text-align: left; padding: 0 22px; border-radius: 14px; border: 1px solid var(--accent); background: var(--surface); color: var(--fg); font-size: 1.05rem; font-weight: 600; box-shadow: inset 0 0 20px rgba(255, 190, 70, 0.12); }
+  .m3-top { display: flex; align-items: center; gap: 12px; }
+  #mania .m3-top h2 { font-size: 1.7rem; color: #FFE7B0; }
+  .m3-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .m3-tab, .m3-level { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.98rem; }
+  .m3-tab[aria-pressed="true"], .m3-level[aria-pressed="true"] { border-color: var(--accent); color: #FFF4DC; box-shadow: 0 0 14px rgba(255, 190, 70, 0.4), inset 0 0 12px rgba(255, 190, 70, 0.18); }
+  .m3-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .m3-lab { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FFD98A; }
+  .m3-card select { min-height: 48px; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #1C1203; color: var(--fg); padding: 0 12px; font-size: 1rem; }
+  html[data-m3] #mania input[type="text"], html[data-m3] #mania select { border-color: var(--line); background: #1C1203; color: var(--fg); }
+  html[data-m3] #mania input[type="text"]:focus, html[data-m3] #mania select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 14px rgba(255, 190, 70, 0.5); }
+  .m3-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .m3-field legend { padding: 0; margin-bottom: 6px; color: var(--muted); font-size: 0.95rem; }
+  .m3-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .m3-boxes.plane { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .m3-boxes label { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; color: var(--muted); min-width: 0; }
+  .m3-boxes input { width: 100%; box-sizing: border-box; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #1C1203; color: var(--fg); text-align: center; font-size: 1.05rem; }
+  .m3-hint { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .m3-go { min-height: 50px; border-radius: 12px; border: 1px solid #FFE0A0; background: linear-gradient(135deg, #FFD36E, #E89B1C); color: #241601; font-weight: 700; font-size: 1.05rem; box-shadow: 0 0 20px rgba(255, 180, 50, 0.4); }
+  .m3-err { margin: 0; color: #FFB4A0; font-weight: 600; }
+  .m3-math { font-size: 1.1rem; line-height: 2.1; overflow-wrap: anywhere; }
+  .m3-ans { color: #FFE7B0; font-size: 1.18rem; }
+  .m3-ok { margin: 0; font-size: 0.85rem; font-weight: 700; color: #B9E89A; }
+  .m3-steps { margin: 0; padding: 0; list-style: none; counter-reset: m3; }
+  .m3-steps li { counter-increment: m3; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .m3-steps li::before { content: counter(m3); margin-top: 6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+  #mania .step-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #FFD98A; }
+  #mania .step-body { color: var(--fg); font-size: 1.05rem; line-height: 2; overflow-wrap: anywhere; }
+  .m3-math b.hat, #mania .step-body b.hat { font-family: var(--font-math); font-weight: 400; }
+  .m3-view { width: 100%; height: min(78vw, 380px); display: block; touch-action: none; cursor: grab; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 40%, #2C1D06, #100A01); }
+  .m3-zoom { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  .m3-zoom button { min-width: 44px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #1C1203; color: var(--fg); font-size: 1rem; }
+  .m3-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); }
+  .m3-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .m3-form h3 { font-size: 1.15rem; color: #FFD98A; }
+  .m3-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .m3-row > span:first-child { font-size: 0.9rem; color: var(--muted); }
+  .m3-try { align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: #FFD98A; font-weight: 600; }
+
   html[data-daily] body { background: #0C0A1C !important; color: #F2EEFF; color-scheme: dark; }
   html[data-daily] main.wrap, html[data-daily] #title, html[data-daily] #rdbg { display: none !important; }
   #daily { --fg: #F2EEFF; --muted: #B9AEDD; --line: #2A2350; max-width: 640px; margin-inline: auto; min-width: 0; display: flex; flex-direction: column; gap: 16px; color: #F2EEFF; font: 400 18px/28px "Alegreya Sans", system-ui, sans-serif; }
@@ -482,6 +540,7 @@
 
 <section id="title" aria-label="Welcome">
   <canvas id="bf" aria-hidden="true"></canvas>
+  <button type="button" id="title3d" class="t-next" aria-label="Open 3D Mania, 3D geometry"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   <div class="t-inner">
     <p class="t-eyebrow">Calculus for Class 11 and 12</p>
     <h2 class="t-name">Calculus steps</h2>
@@ -495,6 +554,48 @@
 </section>
 
 <canvas id="rdbg" aria-hidden="true"></canvas>
+
+<div id="mania" hidden>
+  <section id="m3Home" class="m3-col">
+    <div><button type="button" id="m3Exit" class="m3-arrow" aria-label="Back to the first title screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button></div>
+    <div class="m3-hero">
+      <p class="m3-eyebrow">Three-dimensional geometry</p>
+      <h2 tabindex="-1" id="m3Title">3D Mania</h2>
+      <p>Lines and planes in space. Solve them step by step, turn them in your hands, and practise.</p>
+      <button type="button" class="m3-big" data-m3="solve">Solve a question</button>
+      <button type="button" class="m3-big" data-m3="practice">Practice</button>
+      <button type="button" class="m3-big" data-m3="formulas">Formulas</button>
+    </div>
+  </section>
+  <section id="m3In" class="m3-col" hidden>
+    <div class="m3-top"><button type="button" id="m3Back" class="m3-arrow" aria-label="Back to 3D Mania"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h2>3D Mania</h2></div>
+    <div class="m3-tabs" role="group" aria-label="3D sections">
+      <button type="button" class="m3-tab" data-tab="solve">Solve</button>
+      <button type="button" class="m3-tab" data-tab="practice">Practice</button>
+      <button type="button" class="m3-tab" data-tab="formulas">Formulas</button>
+    </div>
+    <div id="m3Solve" class="m3-col">
+      <form id="m3Form" class="m3-card" novalidate>
+        <label class="m3-lab" for="m3Type">Question type</label>
+        <select id="m3Type"></select>
+        <div id="m3Fields" class="m3-col"></div>
+        <p class="m3-hint">A plane ax + by + cz = d takes four numbers. Fractions such as 1/2 work.</p>
+        <p class="m3-err" id="m3Err" role="alert" hidden></p>
+        <button type="submit" class="m3-go">Solve</button>
+      </form>
+      <div id="m3Result" class="m3-col" aria-live="polite"></div>
+    </div>
+    <div id="m3Practice" class="m3-col" hidden>
+      <div class="m3-card">
+        <div class="m3-tabs" role="group" aria-label="Level"><button type="button" class="m3-level" data-level="easy">Easy</button><button type="button" class="m3-level" data-level="medium">Medium</button><button type="button" class="m3-level" data-level="hard">Hard</button></div>
+        <button type="button" id="m3Gen" class="m3-go">Generate a question</button>
+      </div>
+      <div id="m3Quiz" class="m3-col" aria-live="polite"></div>
+    </div>
+    <div id="m3Formulas" class="m3-col" hidden></div>
+  </section>
+</div>
+
 
 <div id="daily" hidden>
   <div id="d5List" class="ww-page">
@@ -4056,6 +4157,468 @@
   else root.PracticeGen = api;
 })(this);
 
+/* 3D geometry: exact solver (BigInt fractions), steps, picture data and practice questions. */
+var Geo3D = (function () {
+  "use strict";
+  var B = BigInt, N0 = B(0), N1 = B(1);
+  function gcd(a, b) { if (a < N0) a = -a; if (b < N0) b = -b; while (b) { var t = a % b; a = b; b = t; } return a; }
+  /* fraction n/d, always reduced, d > 0 */
+  function Q(n, d) { n = B(n); d = d === undefined ? N1 : B(d); if (d === N0) throw new Error("Division by zero"); if (d < N0) { n = -n; d = -d; } var g = gcd(n, d) || N1; return { n: n / g, d: d / g }; }
+  function add(a, b) { return Q(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function neg(a) { return { n: -a.n, d: a.d }; }
+  function sub(a, b) { return add(a, neg(b)); }
+  function mul(a, b) { return Q(a.n * b.n, a.d * b.d); }
+  function div(a, b) { return Q(a.n * b.d, a.d * b.n); }
+  function zero(a) { return a.n === N0; }
+  function eq(a, b) { return a.n === b.n && a.d === b.d; }
+  function sign(a) { return a.n > N0 ? 1 : a.n < N0 ? -1 : 0; }
+  function abs(a) { return a.n < N0 ? neg(a) : a; }
+  function num(a) { return Number(a.n) / Number(a.d); }
+  function S(a) { return a.d === N1 ? String(a.n) : a.n + "/" + a.d; }
+  function P(a) { return a.n < N0 || a.d !== N1 ? "(" + S(a) + ")" : S(a); }   /* safe inside products */
+  function parse(s, label) {
+    s = String(s === undefined || s === null ? "" : s).trim().replace(/−/g, "-");
+    var m, q;
+    if ((m = /^([+-]?\d{1,6})\s*\/\s*([+-]?\d{1,6})$/.exec(s))) { if (+m[2] === 0) throw new Error("You cannot divide by zero (" + label + ")."); q = Q(B(m[1].replace("+", "")), B(m[2].replace("+", ""))); }
+    else if ((m = /^([+-]?)(\d{0,6})(?:\.(\d{1,4}))?$/.exec(s)) && (m[2] || m[3])) { var f = m[3] || ""; q = Q(B(m[1] === "-" ? -1 : 1) * B((m[2] || "0") + f), B("1" + "0".repeat(f.length))); }
+    else throw new Error(s ? "“" + s + "” is not a number I can read (" + label + "). Use values like 3, -2, 1/2 or 0.5." : "Fill in every box. " + label + " is empty.");
+    return q;
+  }
+  /* vectors */
+  function V(a, b, c) { return [Q(a), Q(b), Q(c)]; }
+  function vadd(a, b) { return [add(a[0], b[0]), add(a[1], b[1]), add(a[2], b[2])]; }
+  function vsub(a, b) { return [sub(a[0], b[0]), sub(a[1], b[1]), sub(a[2], b[2])]; }
+  function vk(k, a) { return [mul(k, a[0]), mul(k, a[1]), mul(k, a[2])]; }
+  function dot(a, b) { return add(add(mul(a[0], b[0]), mul(a[1], b[1])), mul(a[2], b[2])); }
+  function cross(a, b) { return [sub(mul(a[1], b[2]), mul(a[2], b[1])), sub(mul(a[2], b[0]), mul(a[0], b[2])), sub(mul(a[0], b[1]), mul(a[1], b[0]))]; }
+  function vzero(a) { return zero(a[0]) && zero(a[1]) && zero(a[2]); }
+  function vnum(a) { return [num(a[0]), num(a[1]), num(a[2])]; }
+  /* smallest whole-number direction, first non-zero part positive */
+  function primitive(a) {
+    var l = N1, i, ints, g = N0, first = 0;
+    for (i = 0; i < 3; i++) l = l / gcd(l, a[i].d) * a[i].d;
+    ints = a.map(function (x) { return x.n * (l / x.d); });
+    ints.forEach(function (x) { g = gcd(g, x); });
+    if (!g) return { v: a, k: Q(1) };
+    for (i = 0; i < 3; i++) if (ints[i] !== N0) { first = ints[i] > N0 ? 1 : -1; break; }
+    var s = g * B(first);
+    return { v: ints.map(function (x) { return Q(x / s); }), k: Q(s, l) };       /* a = k * v */
+  }
+  /* sqrt of a fraction as c·√r with r a whole number */
+  function surd(q) {
+    if (sign(q) < 0) throw new Error("Negative square root");
+    var n = q.n * q.d, c = N1, r = N1, p = B(2), e;
+    if (n === N0) return { c: Q(0), r: N1 };
+    while (p * p <= n && p < B(100000)) { e = 0; while (n % p === N0) { n /= p; e++; } for (var i = 0; i < Math.floor(e / 2); i++) c *= p; if (e % 2) r *= p; p += p === B(2) ? N1 : B(2); }
+    r *= n;
+    return { c: Q(c, q.d), r: r };
+  }
+  function SS(s) {                                   /* c√r as text */
+    if (zero(s.c)) return "0";
+    if (s.r === N1) return S(s.c);
+    var a = s.c.n < N0 ? -s.c.n : s.c.n, top = (a === N1 ? "" : a) + "sqrt(" + s.r + ")";
+    return (s.c.n < N0 ? "-" : "") + (s.c.d === N1 ? top : "(" + top + ")/" + s.c.d);
+  }
+  function snum(s) { return num(s.c) * Math.sqrt(Number(s.r)); }
+  /* a / sqrt(b) with the root moved to the top */
+  function overRoot(a, b) { var s = surd(b); return { c: div(a, mul(s.c, Q(s.r))), r: s.r }; }
+  /* text */
+  function pt(a) { return "(" + a.map(S).join(", ") + ")"; }
+  function vec(a) {
+    var names = ["î", "ĵ", "k̂"], out = "";
+    a.forEach(function (x, i) {
+      if (zero(x)) return;
+      var m = abs(x), body = eq(m, Q(1)) ? names[i] : (m.d === N1 ? S(m) : "(" + S(m) + ")") + names[i];
+      out += out ? (sign(x) < 0 ? " - " : " + ") + body : (sign(x) < 0 ? "-" : "") + body;
+    });
+    return out || "0";
+  }
+  function linear(n) {                               /* ax + by + cz */
+    var names = ["x", "y", "z"], out = "";
+    n.forEach(function (x, i) {
+      if (zero(x)) return;
+      var m = abs(x), body = eq(m, Q(1)) ? names[i] : (m.d === N1 ? S(m) : "(" + S(m) + ")") + names[i];
+      out += out ? (sign(x) < 0 ? " - " : " + ") + body : (sign(x) < 0 ? "-" : "") + body;
+    });
+    return out || "0";
+  }
+  function PL(pl) { return linear(pl.n) + " = " + S(pl.d); }
+  function vecPL(pl) { return "r · (" + vec(pl.n) + ") = " + S(pl.d); }
+  function tidy(n, d) { var p = primitive(n); return { n: p.v, d: div(d, p.k) }; }
+  function shift(name, v) { return zero(v) ? name : sign(v) > 0 ? name + " - " + S(v) : name + " + " + S(neg(v)); }
+  function cart(a, d) {
+    var names = ["x", "y", "z"], parts = [], fixed = [], i;
+    for (i = 0; i < 3; i++) {
+      if (zero(d[i])) fixed.push(names[i] + " = " + S(a[i]));
+      else parts.push((zero(a[i]) ? names[i] : "(" + shift(names[i], a[i]) + ")") + "/" + P(d[i]));
+    }
+    var s = parts.join(" = ");
+    if (parts.length === 1) s = fixed.join(", ") + "  (" + names.filter(function (_, j) { return !zero(d[j]); })[0] + " can be any value)";
+    else if (fixed.length) s += ", " + fixed.join(", ");
+    return s;
+  }
+  function vline(a, d, k) { return "r = (" + vec(a) + ") + " + (k || "λ") + "(" + vec(d) + ")"; }
+  function general(a, d, k) {                         /* (1 + 2λ, -3, λ) */
+    return "(" + [0, 1, 2].map(function (i) {
+      if (zero(d[i])) return S(a[i]);
+      var m = abs(d[i]), t = (eq(m, Q(1)) ? "" : m.d === N1 ? S(m) : "(" + S(m) + ")") + k;
+      if (zero(a[i])) return (sign(d[i]) < 0 ? "-" : "") + t;
+      return S(a[i]) + (sign(d[i]) < 0 ? " - " : " + ") + t;
+    }).join(", ") + ")";
+  }
+  function dots(a, b) { return [0, 1, 2].map(function (i) { return P(a[i]) + "·" + P(b[i]); }).join(" + "); }
+  function sq(a) { return [0, 1, 2].map(function (i) { return P(a[i]) + "^2"; }).join(" + "); }
+  function crossStep(a, b) { return "(" + vec(a) + ") × (" + vec(b) + ") = " + vec(cross(a, b)); }
+  function need(cond, msg) { if (!cond) throw new Error(msg); }
+  function deg(x) { return Math.round(x * 100) / 100; }
+  /* an angle whose cosine or sine is the surd s */
+  function angle(fn, s) {
+    var v = Math.min(1, Math.max(-1, snum(s))), a = (fn === "cos" ? Math.acos(v) : Math.asin(v)) * 180 / Math.PI;
+    var exact = [0, 30, 45, 60, 90].filter(function (x) { return Math.abs(a - x) < 1e-7; })[0];
+    return { deg: a, text: exact !== undefined ? exact + "°" : fn + "^-1(" + SS(s) + ") ≈ " + deg(a) + "°" };
+  }
+  function scene() { return { points: [], lines: [], planes: [], segs: [] }; }
+  function sp(sc, p, l, hot) { sc.points.push({ p: vnum(p), l: l, hot: !!hot }); }
+  function sl(sc, a, d, l, c) { sc.lines.push({ p: vnum(a), d: vnum(d), l: l, c: c || 0 }); }
+  function spl(sc, pl, l, c) { sc.planes.push({ n: vnum(pl.n), d: num(pl.d), l: l, c: c || 0 }); }
+  function seg(sc, a, b) { sc.segs.push([vnum(a), vnum(b)]); }
+  function onPlane(pl, p) { return eq(dot(pl.n, p), pl.d); }
+  function footPlane(p, pl) { var t = div(sub(pl.d, dot(pl.n, p)), dot(pl.n, pl.n)); return { t: t, f: vadd(p, vk(t, pl.n)) }; }
+  function footLine(p, a, d) { var t = div(dot(vsub(p, a), d), dot(d, d)); return { t: t, f: vadd(a, vk(t, d)) }; }
+  function twoLines(a1, d1, a2, d2) {
+    var c = cross(d1, d2), w = vsub(a2, a1);
+    if (vzero(c)) return { kind: vzero(cross(w, d1)) ? "same" : "parallel", w: w };
+    var box = dot(w, c);
+    if (!zero(box)) return { kind: "skew", c: c, w: w, box: box };
+    var l = div(dot(cross(w, d2), c), dot(c, c)), m = div(dot(cross(w, d1), c), dot(c, c));
+    return { kind: "meet", c: c, w: w, box: box, l: l, m: m, x: vadd(a1, vk(l, d1)), x2: vadd(a2, vk(m, d2)) };
+  }
+
+  /* ---- the question types ---- */
+  var F = {
+    pt: function (k, l) { return { k: k, label: l, t: "pt" }; },
+    dir: function (k, l) { return { k: k, label: l, t: "dir" }; },
+    pl: function (k, l) { return { k: k, label: l, t: "plane" }; }
+  };
+  function lineF(n) { return [F.pt("a" + n, "Line " + n + ": a point on it"), F.dir("d" + n, "Line " + n + ": direction ratios")]; }
+  var T = {};
+  function type(id, group, name, fields, sample, ask, solve) { T[id] = { id: id, group: group, name: name, fields: fields, sample: sample, ask: ask, solve: solve }; }
+  var G1 = "Direction of a line", G2 = "Equation of a line", G3 = "Equation of a plane", G4 = "Angles", G5 = "Distances", G6 = "Foot and image", G7 = "Meeting and coplanar";
+
+  function dirCos(d, steps) {
+    var m2 = dot(d, d), cs = d.map(function (x) { return overRoot(x, m2); });
+    var chk = cs.reduce(function (t, s) { return add(t, mul(mul(s.c, s.c), Q(s.r))); }, Q(0));
+    steps.push("Magnitude = sqrt(" + sq(d) + ") = " + SS(surd(m2)));
+    steps.push("Divide each direction ratio by the magnitude: l = " + SS(cs[0]) + ", m = " + SS(cs[1]) + ", n = " + SS(cs[2]));
+    steps.push("Check: l^2 + m^2 + n^2 = 1");
+    return { cs: cs, ok: eq(chk, Q(1)) };
+  }
+  type("dc2p", G1, "Direction ratios and cosines from two points", [F.pt("A", "Point A"), F.pt("B", "Point B")], { A: [1, 0, 2], B: [3, 3, 8] },
+    function (v) { return "Find the direction ratios and direction cosines of the line joining A" + pt(v.A) + " and B" + pt(v.B) + "."; },
+    function (v) {
+      var d = vsub(v.B, v.A); need(!vzero(d), "The two points are the same, so there is no line between them.");
+      var steps = ["Direction ratios are the differences B - A: " + [0, 1, 2].map(function (i) { return S(v.B[i]) + " - " + P(v.A[i]) + " = " + S(d[i]); }).join(", ")];
+      var r = dirCos(d, steps), sc = scene(); sp(sc, v.A, "A"); sp(sc, v.B, "B"); sl(sc, v.A, d, "AB");
+      return { answer: ["Direction ratios: " + d.map(S).join(", "), "Direction cosines: " + r.cs.map(SS).join(", ")], steps: steps, scene: sc, ok: r.ok, nums: r.cs.map(snum) };
+    });
+  type("dcr", G1, "Direction cosines from direction ratios", [F.dir("d", "Direction ratios a, b, c")], { d: [2, -1, 2] },
+    function (v) { return "A line has direction ratios " + v.d.map(S).join(", ") + ". Find its direction cosines and the angles it makes with the axes."; },
+    function (v) {
+      need(!vzero(v.d), "Direction ratios cannot all be zero.");
+      var steps = [], r = dirCos(v.d, steps), ang = r.cs.map(function (s) { return angle("cos", s); });
+      steps.push("The angles with the x, y and z axes are cos^-1 of l, m and n");
+      var sc = scene(); sp(sc, V(0, 0, 0), "O"); sl(sc, V(0, 0, 0), v.d, "line");
+      return { answer: ["Direction cosines: " + r.cs.map(SS).join(", "), "Angle with x axis: " + ang[0].text, "Angle with y axis: " + ang[1].text, "Angle with z axis: " + ang[2].text], steps: steps, scene: sc, ok: r.ok, nums: r.cs.map(snum) };
+    });
+
+  function lineAnswer(a, d) { return ["Vector form: " + vline(a, d), "Cartesian form: " + cart(a, d)]; }
+  type("line2p", G2, "Line through two points", [F.pt("A", "Point A"), F.pt("B", "Point B")], { A: [1, 2, -1], B: [3, 5, 2] },
+    function (v) { return "Find the vector and Cartesian equations of the line through A" + pt(v.A) + " and B" + pt(v.B) + "."; },
+    function (v) {
+      var d = vsub(v.B, v.A); need(!vzero(d), "The two points are the same. A line needs two different points.");
+      var sc = scene(); sp(sc, v.A, "A"); sp(sc, v.B, "B"); sl(sc, v.A, d, "AB");
+      return { answer: lineAnswer(v.A, d), steps: ["Position vector of A: a = " + vec(v.A), "Direction: b = B - A = " + vec(d), "Equation of the line: r = a + λb", "For the Cartesian form, use (x - x1)/a = (y - y1)/b = (z - z1)/c"], scene: sc, ok: vzero(cross(vsub(v.B, v.A), d)), nums: vnum(d) };
+    });
+  type("linepd", G2, "Line through a point with a given direction", [F.pt("A", "Point on the line"), F.dir("d", "Direction ratios")], { A: [2, -1, 4], d: [1, 2, -2] },
+    function (v) { return "Find the equation of the line through " + pt(v.A) + " parallel to " + vec(v.d) + "."; },
+    function (v) {
+      need(!vzero(v.d), "Direction ratios cannot all be zero.");
+      var sc = scene(); sp(sc, v.A, "A"); sl(sc, v.A, v.d, "line");
+      return { answer: lineAnswer(v.A, v.d), steps: ["Point: a = " + vec(v.A), "Direction: b = " + vec(v.d), "Equation of the line: r = a + λb", "For the Cartesian form, write (x - x1)/a = (y - y1)/b = (z - z1)/c"], scene: sc, ok: true, nums: vnum(v.d) };
+    });
+  type("lineperp", G2, "Line perpendicular to two lines", [F.pt("A", "Point on the new line"), F.dir("d1", "First line: direction ratios"), F.dir("d2", "Second line: direction ratios")], { A: [1, 2, 3], d1: [1, 2, -1], d2: [2, 1, 1] },
+    function (v) { return "Find the equation of the line through " + pt(v.A) + " perpendicular to two lines with direction ratios " + v.d1.map(S).join(", ") + " and " + v.d2.map(S).join(", ") + "."; },
+    function (v) {
+      var c = cross(v.d1, v.d2); need(!vzero(c), "The two given lines are parallel, so there is no single direction perpendicular to both.");
+      var p = primitive(c).v, sc = scene(); sp(sc, v.A, "A"); sl(sc, v.A, p, "answer", 0); sl(sc, v.A, v.d1, "line 1", 1); sl(sc, v.A, v.d2, "line 2", 2);
+      return { answer: lineAnswer(v.A, p), steps: ["The direction perpendicular to both lines is their cross product", "b1 × b2: " + crossStep(v.d1, v.d2), "Take the simplest ratios: " + p.map(S).join(", "), "Use r = a + λb with the given point"], scene: sc, ok: zero(dot(p, v.d1)) && zero(dot(p, v.d2)), nums: vnum(p) };
+    });
+
+  function planeResult(pl, steps, sc, extraOk) {
+    spl(sc, pl, "plane");
+    return { answer: ["Cartesian form: " + PL(pl), "Vector form: " + vecPL(pl)], steps: steps, scene: sc, ok: extraOk, nums: vnum(pl.n).concat(num(pl.d)) };
+  }
+  type("plane3", G3, "Plane through three points", [F.pt("A", "Point A"), F.pt("B", "Point B"), F.pt("C", "Point C")], { A: [2, 2, -1], B: [3, 4, 2], C: [7, 0, 6] },
+    function (v) { return "Find the equation of the plane through A" + pt(v.A) + ", B" + pt(v.B) + " and C" + pt(v.C) + "."; },
+    function (v) {
+      var u = vsub(v.B, v.A), w = vsub(v.C, v.A), c = cross(u, w); need(!vzero(c), "These three points lie on one straight line, so they do not fix a single plane.");
+      var pl = tidy(c, dot(c, v.A)), sc = scene(); sp(sc, v.A, "A"); sp(sc, v.B, "B"); sp(sc, v.C, "C");
+      return planeResult(pl, ["AB = " + vec(u) + " and AC = " + vec(w), "Normal n = AB × AC: " + crossStep(u, w), "Simplest normal: " + vec(pl.n), "The plane is n · (r - a) = 0, so " + linear(pl.n) + " = " + dots(pl.n, v.A) + " = " + S(pl.d)], sc, onPlane(pl, v.A) && onPlane(pl, v.B) && onPlane(pl, v.C));
+    });
+  type("planepn", G3, "Plane from a point and a normal", [F.pt("A", "Point on the plane"), F.dir("n", "Normal: direction ratios")], { A: [2, -3, 1], n: [3, -4, 4] },
+    function (v) { return "Find the equation of the plane through " + pt(v.A) + " with normal " + vec(v.n) + "."; },
+    function (v) {
+      need(!vzero(v.n), "The normal cannot be zero.");
+      var pl = { n: v.n, d: dot(v.n, v.A) }, sc = scene(); sp(sc, v.A, "A"); sl(sc, v.A, v.n, "normal", 1);
+      return planeResult(pl, ["The plane through point a with normal n is n · (r - a) = 0, so r · n = a · n", "a · n = " + dots(v.A, v.n) + " = " + S(pl.d), "Write it as " + PL(pl)], sc, onPlane(pl, v.A));
+    });
+  function family(p1, p2, l, mu) { return { n: vadd(vk(mu, p1.n), vk(l, p2.n)), d: add(mul(mu, p1.d), mul(l, p2.d)) }; }
+  function familySolve(v, A, Bv, condText) {      /* mu*A + l*B = 0 picks the plane */
+    var p1 = v.P, p2 = v.R;
+    need(!vzero(cross(p1.n, p2.n)), "The two planes are parallel, so they do not meet in a line.");
+    var steps = ["Any plane through the line where they meet is (P1) + λ(P2) = 0, with P1: " + linear(p1.n) + " - " + P(p1.d) + " and P2: " + linear(p2.n) + " - " + P(p2.d), condText];
+    var pl;
+    if (zero(Bv)) {
+      need(!zero(A), "Every plane through that line satisfies the condition, so there is no single answer.");
+      steps.push("λ drops out of the condition, which means the answer is the second plane itself");
+      pl = tidy(p2.n, p2.d);
+    } else {
+      var lam = neg(div(A, Bv)), f = family(p1, p2, lam, Q(1));
+      pl = tidy(f.n, f.d);
+      steps.push("Solve for λ: λ = " + S(lam));
+      steps.push("Substitute λ into P1 + λP2 = 0: " + PL(f));
+      steps.push("Simplify: " + PL(pl));
+    }
+    return { pl: pl, steps: steps };
+  }
+  function meetLine(p1, p2) {                      /* line where two planes meet */
+    var d = cross(p1.n, p2.n), dd = dot(d, d);
+    var a = vk(div(Q(1), dd), vadd(vk(p1.d, cross(p2.n, d)), vk(p2.d, cross(d, p1.n))));
+    return { a: a, d: primitive(d).v };
+  }
+  function familyOk(pl, v) { var L = meetLine(v.P, v.R); return onPlane(pl, L.a) && zero(dot(pl.n, L.d)) && !vzero(pl.n); }
+  type("planeint", G3, "Plane through the meet of two planes and a point", [F.pl("P", "Plane 1"), F.pl("R", "Plane 2"), F.pt("A", "The plane also passes through")], { P: [1, 1, 1, 6], R: [2, 3, 4, -5], A: [1, 1, 1] },
+    function (v) { return "Find the equation of the plane through the line of intersection of " + PL(v.P) + " and " + PL(v.R) + " which passes through " + pt(v.A) + "."; },
+    function (v) {
+      var u = sub(dot(v.P.n, v.A), v.P.d), w = sub(dot(v.R.n, v.A), v.R.d);
+      var r = familySolve(v, u, w, "Put in the point " + pt(v.A) + ": (" + S(u) + ") + λ(" + S(w) + ") = 0");
+      var sc = scene(), L = meetLine(v.P, v.R); spl(sc, v.P, "P1", 1); spl(sc, v.R, "P2", 2); sp(sc, v.A, "A"); sl(sc, L.a, L.d, "", 1);
+      return planeResult(r.pl, r.steps, sc, familyOk(r.pl, v) && onPlane(r.pl, v.A));
+    });
+  type("planeperp", G3, "Plane through the meet of two planes, perpendicular to a third", [F.pl("P", "Plane 1"), F.pl("R", "Plane 2"), F.pl("W", "Perpendicular to plane 3")], { P: [1, 2, 3, 4], R: [2, 1, -1, -5], W: [5, 3, 6, -8] },
+    function (v) { return "Find the equation of the plane through the line of intersection of " + PL(v.P) + " and " + PL(v.R) + " which is perpendicular to " + PL(v.W) + "."; },
+    function (v) {
+      need(!vzero(v.W.n), "Plane 3 needs a normal that is not zero.");
+      var u = dot(v.P.n, v.W.n), w = dot(v.R.n, v.W.n);
+      var r = familySolve(v, u, w, "Perpendicular planes have normals with dot product 0: (" + S(u) + ") + λ(" + S(w) + ") = 0");
+      var sc = scene(); spl(sc, v.W, "given plane", 2);
+      return planeResult(r.pl, r.steps, sc, familyOk(r.pl, v) && zero(dot(r.pl.n, v.W.n)));
+    });
+
+  function angleLines(v) { return "Line 1 has direction " + v.d1.map(S).join(", ") + " and line 2 has direction " + v.d2.map(S).join(", ") + "."; }
+  type("angLL", G4, "Angle between two lines", [F.dir("d1", "Line 1: direction ratios"), F.dir("d2", "Line 2: direction ratios")], { d1: [1, 1, 2], d2: [2, -1, 1] },
+    function (v) { return "Find the angle between two lines. " + angleLines(v); },
+    function (v) {
+      need(!vzero(v.d1) && !vzero(v.d2), "Direction ratios cannot all be zero.");
+      var k = abs(dot(v.d1, v.d2)), m = mul(dot(v.d1, v.d1), dot(v.d2, v.d2)), c = overRoot(k, m), a = angle("cos", c);
+      var note = vzero(cross(v.d1, v.d2)) ? "The lines are parallel." : zero(k) ? "The lines are perpendicular." : "";
+      var sc = scene(); sp(sc, V(0, 0, 0), "O"); sl(sc, V(0, 0, 0), v.d1, "line 1", 0); sl(sc, V(0, 0, 0), v.d2, "line 2", 1);
+      return { answer: ["θ = " + a.text].concat(note ? [note] : []), steps: ["cos θ = |b1 · b2| / (|b1| |b2|)", "b1 · b2 = " + dots(v.d1, v.d2) + " = " + S(dot(v.d1, v.d2)), "|b1| = " + SS(surd(dot(v.d1, v.d1))) + ", |b2| = " + SS(surd(dot(v.d2, v.d2))), "cos θ = " + SS(c), "θ = " + a.text], scene: sc, ok: snum(c) <= 1 + 1e-9, nums: [a.deg] };
+    });
+  type("angPP", G4, "Angle between two planes", [F.pl("P", "Plane 1"), F.pl("R", "Plane 2")], { P: [1, 1, 2, 9], R: [2, -1, 1, 15] },
+    function (v) { return "Find the angle between the planes " + PL(v.P) + " and " + PL(v.R) + "."; },
+    function (v) {
+      var a1 = v.P.n, a2 = v.R.n, k = abs(dot(a1, a2)), c = overRoot(k, mul(dot(a1, a1), dot(a2, a2))), a = angle("cos", c);
+      var note = vzero(cross(a1, a2)) ? "The planes are parallel." : zero(k) ? "The planes are perpendicular." : "";
+      var sc = scene(); spl(sc, v.P, "P1", 0); spl(sc, v.R, "P2", 1);
+      return { answer: ["θ = " + a.text].concat(note ? [note] : []), steps: ["The angle between planes is the angle between their normals", "n1 = " + vec(a1) + ", n2 = " + vec(a2), "cos θ = |n1 · n2| / (|n1| |n2|)", "n1 · n2 = " + dots(a1, a2) + " = " + S(dot(a1, a2)), "cos θ = " + SS(c), "θ = " + a.text], scene: sc, ok: snum(c) <= 1 + 1e-9, nums: [a.deg] };
+    });
+  type("angLP", G4, "Angle between a line and a plane", [F.pt("a1", "Line: a point on it"), F.dir("d1", "Line: direction ratios"), F.pl("P", "Plane")], { a1: [-1, 0, 3], d1: [2, 3, 6], P: [10, 2, -11, 3] },
+    function (v) { return "Find the angle between the line " + cart(v.a1, v.d1) + " and the plane " + PL(v.P) + "."; },
+    function (v) {
+      need(!vzero(v.d1), "Direction ratios cannot all be zero.");
+      var k = dot(v.d1, v.P.n), c = overRoot(abs(k), mul(dot(v.d1, v.d1), dot(v.P.n, v.P.n))), a = angle("sin", c);
+      var note = zero(k) ? (onPlane(v.P, v.a1) ? "The line lies in the plane." : "The line is parallel to the plane.") : vzero(cross(v.d1, v.P.n)) ? "The line is perpendicular to the plane." : "";
+      var sc = scene(); spl(sc, v.P, "plane", 1); sl(sc, v.a1, v.d1, "line", 0);
+      return { answer: ["θ = " + a.text].concat(note ? [note] : []), steps: ["Angle between line and plane: sin θ = |b · n| / (|b| |n|)", "b = " + vec(v.d1) + ", n = " + vec(v.P.n), "b · n = " + dots(v.d1, v.P.n) + " = " + S(k), "sin θ = " + SS(c), "θ = " + a.text], scene: sc, ok: snum(c) <= 1 + 1e-9, nums: [a.deg] };
+    });
+
+  function distAnswer(s) { return "Distance = " + SS(s) + (s.r !== N1 || s.c.d !== N1 ? " ≈ " + deg(snum(s)) : "") + " units"; }
+  type("distPP", G5, "Point to plane", [F.pt("A", "Point"), F.pl("P", "Plane")], { A: [3, -2, 1], P: [2, -1, 2, 3] },
+    function (v) { return "Find the distance of the point " + pt(v.A) + " from the plane " + PL(v.P) + "."; },
+    function (v) {
+      var k = sub(dot(v.P.n, v.A), v.P.d), m = dot(v.P.n, v.P.n), s = overRoot(abs(k), m), f = footPlane(v.A, v.P).f;
+      var sc = scene(); spl(sc, v.P, "plane", 1); sp(sc, v.A, "A", true); sp(sc, f, "F"); seg(sc, v.A, f);
+      var w = vsub(v.A, f);
+      return { answer: [distAnswer(s)], steps: ["Distance = |a x1 + b y1 + c z1 - d| / sqrt(a^2 + b^2 + c^2)", "Top: |" + dots(v.P.n, v.A) + " - " + P(v.P.d) + "| = " + S(abs(k)), "Bottom: sqrt(" + sq(v.P.n) + ") = " + SS(surd(m)), distAnswer(s)], scene: sc, ok: eq(dot(w, w), div(mul(k, k), m)), nums: [snum(s)] };
+    });
+  type("distPar", G5, "Between two parallel planes", [F.pl("P", "Plane 1"), F.pl("R", "Plane 2")], { P: [2, -1, 2, 4], R: [4, -2, 4, -10] },
+    function (v) { return "Find the distance between the parallel planes " + PL(v.P) + " and " + PL(v.R) + "."; },
+    function (v) {
+      need(vzero(cross(v.P.n, v.R.n)), "These planes are not parallel, so they cross each other. Use “Angle between two planes” instead.");
+      var i = zero(v.P.n[0]) ? (zero(v.P.n[1]) ? 2 : 1) : 0, k = div(v.R.n[i], v.P.n[i]), d2 = div(v.R.d, k), diff = abs(sub(v.P.d, d2)), m = dot(v.P.n, v.P.n), s = overRoot(diff, m);
+      var sc = scene(); spl(sc, v.P, "P1", 0); spl(sc, v.R, "P2", 1);
+      var a = vk(div(v.P.d, m), v.P.n), f = footPlane(a, v.R).f; sp(sc, a, ""); sp(sc, f, ""); seg(sc, a, f);
+      return { answer: [distAnswer(s)], steps: ["Write both with the same normal: " + PL(v.P) + " and " + linear(v.P.n) + " = " + S(d2), "Distance = |d1 - d2| / sqrt(a^2 + b^2 + c^2)", "|d1 - d2| = " + S(diff), "sqrt(" + sq(v.P.n) + ") = " + SS(surd(m)), distAnswer(s)], scene: sc, ok: eq(dot(vsub(a, f), vsub(a, f)), div(mul(diff, diff), m)), nums: [snum(s)] };
+    });
+  type("distPL", G5, "Point to line", [F.pt("A", "Point"), F.pt("a1", "Line: a point on it"), F.dir("d1", "Line: direction ratios")], { A: [2, 4, -1], a1: [-5, -3, 6], d1: [1, 4, -9] },
+    function (v) { return "Find the distance of the point " + pt(v.A) + " from the line " + cart(v.a1, v.d1) + "."; },
+    function (v) {
+      need(!vzero(v.d1), "Direction ratios cannot all be zero.");
+      var w = vsub(v.A, v.a1), c = cross(w, v.d1), q = div(dot(c, c), dot(v.d1, v.d1)), s = surd(q), fl = footLine(v.A, v.a1, v.d1), u = vsub(v.A, fl.f);
+      var sc = scene(); sl(sc, v.a1, v.d1, "line"); sp(sc, v.A, "A", true); sp(sc, fl.f, "F"); seg(sc, v.A, fl.f);
+      return { answer: [distAnswer(s)], steps: ["Distance = |(a - a1) × b| / |b|", "a - a1 = " + vec(w), "(a - a1) × b: " + crossStep(w, v.d1), "|(a - a1) × b| = " + SS(surd(dot(c, c))) + " and |b| = " + SS(surd(dot(v.d1, v.d1))), distAnswer(s)], scene: sc, ok: eq(dot(u, u), q) && zero(dot(u, v.d1)), nums: [snum(s)] };
+    });
+  type("distLL", G5, "Shortest distance between two lines", lineF(1).concat(lineF(2)), { a1: [1, 2, 3], d1: [2, 3, 4], a2: [2, 4, 5], d2: [3, 4, 5] },
+    function (v) { return "Find the shortest distance between the lines " + vline(v.a1, v.d1) + " and " + vline(v.a2, v.d2, "μ") + "."; },
+    function (v) {
+      need(!vzero(v.d1) && !vzero(v.d2), "Direction ratios cannot all be zero.");
+      var L = twoLines(v.a1, v.d1, v.a2, v.d2), sc = scene(), steps, s, P1, P2, ok;
+      sl(sc, v.a1, v.d1, "line 1", 0); sl(sc, v.a2, v.d2, "line 2", 1);
+      if (L.kind === "same") return { answer: ["Distance = 0 units", "Both equations describe the same line."], steps: ["The directions are parallel: b2 is a multiple of b1", "The point of line 2 also lies on line 1", "So the two lines are the same line"], scene: sc, ok: true, nums: [0] };
+      if (L.kind === "parallel") {
+        var c = cross(L.w, v.d1), q = div(dot(c, c), dot(v.d1, v.d1)); s = surd(q);
+        var f = footLine(v.a2, v.a1, v.d1).f; P1 = f; P2 = v.a2; var u = vsub(P2, P1); ok = eq(dot(u, u), q);
+        steps = ["The directions are parallel, so use d = |(a2 - a1) × b| / |b|", "a2 - a1 = " + vec(L.w), "(a2 - a1) × b: " + crossStep(L.w, v.d1), "|b| = " + SS(surd(dot(v.d1, v.d1))), distAnswer(s)];
+      } else {
+        var m = dot(L.c, L.c); s = overRoot(abs(L.box), m);
+        /* feet of the common perpendicular */
+        var t = L.kind === "meet" ? L.l : div(dot(cross(L.w, v.d2), L.c), m), r = div(dot(cross(L.w, v.d1), L.c), m);
+        P1 = vadd(v.a1, vk(t, v.d1)); P2 = vadd(v.a2, vk(r, v.d2)); var g = vsub(P2, P1);
+        ok = zero(dot(g, v.d1)) && zero(dot(g, v.d2)) && eq(dot(g, g), div(mul(L.box, L.box), m));
+        steps = ["Shortest distance = |(a2 - a1) · (b1 × b2)| / |b1 × b2|", "a2 - a1 = " + vec(L.w), "b1 × b2: " + crossStep(v.d1, v.d2), "(a2 - a1) · (b1 × b2) = " + dots(L.w, L.c) + " = " + S(L.box), "|b1 × b2| = " + SS(surd(m)), distAnswer(s)];
+        if (L.kind === "meet") steps.push("The distance is 0, so the lines meet");
+      }
+      sp(sc, P1, "P"); sp(sc, P2, "Q"); seg(sc, P1, P2);
+      return { answer: [distAnswer(s)].concat(L.kind === "skew" ? ["The lines are skew."] : L.kind === "parallel" ? ["The lines are parallel."] : ["The lines meet."]), steps: steps, scene: sc, ok: ok, nums: [snum(s)] };
+    });
+
+  type("footP", G6, "Foot and image in a plane", [F.pt("A", "Point"), F.pl("P", "Plane (the mirror)")], { A: [3, -2, 1], P: [3, -1, 4, 2] },
+    function (v) { return "Find the foot of the perpendicular from " + pt(v.A) + " to the plane " + PL(v.P) + ", and the image of the point in the plane."; },
+    function (v) {
+      var r = footPlane(v.A, v.P), img = vsub(vk(Q(2), r.f), v.A), n = v.P.n;
+      var sc = scene(); spl(sc, v.P, "plane", 1); sp(sc, v.A, "A", true); sp(sc, r.f, "F"); sp(sc, img, "A′", true); seg(sc, v.A, img);
+      return { answer: ["Foot of the perpendicular: " + pt(r.f), "Image: " + pt(img)], steps: ["The perpendicular from the point runs along the normal: " + cart(v.A, n), "General point on it: " + general(v.A, n, "λ"), "Put it in the plane: " + [0, 1, 2].map(function (i) { return P(n[i]) + "(" + S(v.A[i]) + " + " + P(n[i]) + "λ)"; }).join(" + ") + " = " + S(v.P.d), "Solve: λ = " + S(r.t), "Foot F = " + pt(r.f), "F is the midpoint of the point and its image, so image = 2F - A = " + pt(img)], scene: sc, ok: onPlane(v.P, r.f) && vzero(cross(vsub(r.f, v.A), n)), nums: vnum(r.f).concat(vnum(img)) };
+    });
+  type("footL", G6, "Foot and image in a line", [F.pt("A", "Point"), F.pt("a1", "Line: a point on it"), F.dir("d1", "Line: direction ratios")], { A: [1, 6, 3], a1: [0, 1, 2], d1: [1, 2, 3] },
+    function (v) { return "Find the foot of the perpendicular from " + pt(v.A) + " to the line " + cart(v.a1, v.d1) + ", and the image of the point in the line."; },
+    function (v) {
+      need(!vzero(v.d1), "Direction ratios cannot all be zero.");
+      var r = footLine(v.A, v.a1, v.d1), img = vsub(vk(Q(2), r.f), v.A), k = dot(vsub(v.a1, v.A), v.d1), m = dot(v.d1, v.d1);
+      var sc = scene(); sl(sc, v.a1, v.d1, "line"); sp(sc, v.A, "A", true); sp(sc, r.f, "F"); sp(sc, img, "A′", true); seg(sc, v.A, img);
+      return { answer: ["Foot of the perpendicular: " + pt(r.f), "Image: " + pt(img)], steps: ["General point on the line: F = " + general(v.a1, v.d1, "λ"), "AF must be perpendicular to the line, so AF · b = 0", "This gives " + S(m) + "λ + (" + S(k) + ") = 0", "Solve: λ = " + S(r.t), "Foot F = " + pt(r.f), "Image = 2F - A = " + pt(img)], scene: sc, ok: zero(dot(vsub(r.f, v.A), v.d1)) && vzero(cross(vsub(r.f, v.a1), v.d1)), nums: vnum(r.f).concat(vnum(img)) };
+    });
+
+  type("meetLP", G7, "Where a line meets a plane", [F.pt("a1", "Line: a point on it"), F.dir("d1", "Line: direction ratios"), F.pl("P", "Plane")], { a1: [2, -1, 2], d1: [3, 4, 2], P: [1, -1, 1, 5] },
+    function (v) { return "Find the point where the line " + cart(v.a1, v.d1) + " meets the plane " + PL(v.P) + "."; },
+    function (v) {
+      need(!vzero(v.d1), "Direction ratios cannot all be zero.");
+      var k = dot(v.P.n, v.d1), c = dot(v.P.n, v.a1), sc = scene(); spl(sc, v.P, "plane", 1); sl(sc, v.a1, v.d1, "line");
+      var head = ["General point on the line: " + general(v.a1, v.d1, "λ"), "Put it in the plane: (" + S(c) + ") + (" + S(k) + ")λ = " + S(v.P.d)];
+      if (zero(k)) {
+        var inside = eq(c, v.P.d);
+        return { answer: [inside ? "The whole line lies in the plane." : "The line never meets the plane. They are parallel."], steps: head.concat(["λ drops out, leaving " + S(c) + " = " + S(v.P.d) + (inside ? ", which is always true" : ", which is never true")]), scene: sc, ok: zero(dot(v.P.n, v.d1)), nums: [] };
+      }
+      var l = div(sub(v.P.d, c), k), x = vadd(v.a1, vk(l, v.d1)); sp(sc, x, "M", true);
+      return { answer: ["Point of intersection: " + pt(x)], steps: head.concat(["Solve: λ = " + S(l), "Substitute back: the point is " + pt(x)]), scene: sc, ok: onPlane(v.P, x), nums: vnum(x) };
+    });
+  type("meetLL", G7, "Do two lines meet? Are they coplanar?", lineF(1).concat(lineF(2)), { a1: [-3, 1, 5], d1: [-3, 1, 5], a2: [-1, 2, 5], d2: [-1, 2, 5] },
+    function (v) { return "Show whether the lines " + cart(v.a1, v.d1) + " and " + cart(v.a2, v.d2) + " are coplanar. If they meet, find the point."; },
+    function (v) {
+      need(!vzero(v.d1) && !vzero(v.d2), "Direction ratios cannot all be zero.");
+      var L = twoLines(v.a1, v.d1, v.a2, v.d2), sc = scene(), ans, steps, ok = true, pl, n;
+      sl(sc, v.a1, v.d1, "line 1", 0); sl(sc, v.a2, v.d2, "line 2", 1);
+      steps = ["a2 - a1 = " + vec(L.w)];
+      if (L.kind === "same") { ans = ["The two equations are the same line."]; steps.push("The directions are parallel and the point of line 2 lies on line 1"); }
+      else if (L.kind === "parallel") {
+        n = cross(L.w, v.d1); pl = tidy(n, dot(n, v.a1));
+        ans = ["The lines are parallel, so they are coplanar but never meet.", "Plane containing them: " + PL(pl)];
+        steps.push("The directions are parallel", "Normal of their plane = (a2 - a1) × b1 = " + vec(n), "Plane through a1: " + PL(pl));
+        ok = onPlane(pl, v.a1) && onPlane(pl, v.a2) && zero(dot(pl.n, v.d1)); spl(sc, pl, "", 2);
+      } else {
+        steps.push("Lines are coplanar when (a2 - a1) · (b1 × b2) = 0", "b1 × b2: " + crossStep(v.d1, v.d2), "(a2 - a1) · (b1 × b2) = " + dots(L.w, L.c) + " = " + S(L.box));
+        if (L.kind === "skew") { ans = ["The lines are not coplanar. They are skew and never meet."]; steps.push("The value is not 0, so the lines are skew"); }
+        else {
+          pl = tidy(L.c, dot(L.c, v.a1));
+          ans = ["The lines are coplanar and meet at " + pt(L.x), "Plane containing them: " + PL(pl)];
+          steps.push("The value is 0, so the lines are coplanar", "Equate general points " + general(v.a1, v.d1, "λ") + " and " + general(v.a2, v.d2, "μ"), "Solving gives λ = " + S(L.l) + " and μ = " + S(L.m), "Point of intersection: " + pt(L.x), "Their plane has normal b1 × b2: " + PL(pl));
+          ok = L.x.every(function (q, i) { return eq(q, L.x2[i]); }) && onPlane(pl, v.a1) && onPlane(pl, v.a2);
+          sp(sc, L.x, "M", true); spl(sc, pl, "", 2);
+        }
+      }
+      return { answer: ans, steps: steps, scene: sc, ok: ok, nums: L.kind === "meet" ? vnum(L.x) : [] };
+    });
+
+  /* raw = { key: [strings or numbers] } */
+  function read(t, raw) {
+    var v = {};
+    t.fields.forEach(function (f) {
+      var a = raw[f.k] || [], n = f.t === "plane" ? 4 : 3, q = [], i;
+      for (i = 0; i < n; i++) q.push(parse(a[i], f.label));
+      if (f.t === "plane") { if (vzero(q.slice(0, 3))) throw new Error(f.label + ": the numbers in front of x, y and z cannot all be zero."); v[f.k] = { n: q.slice(0, 3), d: q[3] }; }
+      else v[f.k] = q;
+    });
+    return v;
+  }
+  function solve(id, raw) {
+    var t = T[id], v = read(t, raw), r = t.solve(v);
+    r.question = t.ask(v); r.type = id; r.name = t.name;
+    return r;
+  }
+
+  /* ---- practice ---- */
+  var LEVELS = { easy: ["dc2p", "dcr", "line2p", "linepd", "planepn"], medium: ["plane3", "angLL", "angPP", "angLP", "distPP", "distPar", "meetLP", "lineperp"], hard: ["distLL", "footP", "footL", "distPL", "planeint", "planeperp", "meetLL"] };
+  function make(id, rnd) {
+    function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+    function p3(k) { k = k || 4; return [ri(-k, k), ri(-k, k), ri(-k, k)]; }
+    function dir() { var d; do { d = [ri(-3, 3), ri(-3, 3), ri(-3, 3)]; } while (d.filter(Boolean).length < 2); return d; }
+    function plane() { var n = dir(); return n.concat(ri(-9, 9)); }
+    function plus(a, k, d) { return [a[0] + k * d[0], a[1] + k * d[1], a[2] + k * d[2]]; }
+    function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function cr(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function nz(a) { return a.some(Boolean); }
+    var A = p3(), B_ = p3(), d1 = dir(), d2 = dir(), P1 = plane(), P2 = plane(), F_, k, X, n;
+    switch (id) {
+      case "dc2p": case "line2p": return { A: A, B: plus(A, 1, dir()) };
+      case "dcr": return { d: [[1, 2, 2], [2, 3, 6], [1, 4, 8], [2, 6, 9], [1, 1, 1], [1, -2, 2], [3, 4, 0], [4, 4, 7]][ri(0, 7)].map(function (x) { return rnd() < 0.5 ? -x : x; }) };
+      case "linepd": return { A: A, d: d1 };
+      case "planepn": return { A: A, n: d1 };
+      case "lineperp": return { A: A, d1: d1, d2: d2 };
+      case "plane3": return { A: A, B: plus(A, 1, d1), C: plus(A, 1, d2) };
+      case "angLL": return { d1: d1, d2: d2 };
+      case "angPP": return { P: P1, R: P2 };
+      case "angLP": return { a1: A, d1: d1, P: P1 };
+      case "distPP": case "footP": n = dir(); F_ = p3(3); k = ri(1, 2) * (rnd() < 0.5 ? -1 : 1); return { A: plus(F_, k, n), P: n.concat(dt(n, F_)) };
+      case "distPar": n = dir(); k = [2, 3, -1][ri(0, 2)]; X = ri(-6, 6); return { P: n.concat(X), R: n.map(function (x) { return k * x; }).concat(k * (X + ri(1, 9))) };
+      case "distPL": return { A: A, a1: B_, d1: d1 };
+      case "footL": d1 = [[1, 2, 2], [2, -1, 2], [1, 1, 1], [1, -2, 1], [2, 1, -1], [1, 2, 3]][ri(0, 5)]; F_ = p3(3); X = cr(d1, dir()); if (!nz(X)) return null; return { A: plus(F_, 1, X), a1: plus(F_, ri(-2, 2), d1), d1: d1 };
+      case "distLL": if (!nz(cr(d1, d2)) || dt([B_[0] - A[0], B_[1] - A[1], B_[2] - A[2]], cr(d1, d2)) === 0) return null; return { a1: A, d1: d1, a2: B_, d2: d2 };
+      case "meetLP": if (dt(d1, P1) === 0) return null; X = p3(3); P1 = d2.concat(dt(d2, X)); if (dt(d1, d2) === 0) return null; return { a1: plus(X, ri(1, 2) * (rnd() < 0.5 ? -1 : 1), d1), d1: d1, P: P1 };
+      case "planeint": if (!nz(cr(P1, P2))) return null; return { P: P1, R: P2, A: A };
+      case "planeperp": X = plane(); if (!nz(cr(P1, P2)) || dt(P2, X) === 0) return null; return { P: P1, R: P2, W: X };
+      case "meetLL": if (!nz(cr(d1, d2))) return null; X = p3(3); var a1 = plus(X, ri(-2, 2), d1), a2 = plus(X, ri(1, 2), d2); if (rnd() < 0.25) a2 = plus(a2, 1, cr(d1, d2)); return { a1: a1, d1: d1, a2: a2, d2: d2 };
+    }
+    return null;
+  }
+  /* a new question at this level whose wording is not in `seen` */
+  function practice(level, seen, rnd) {
+    rnd = rnd || Math.random;
+    var ids = LEVELS[level], last = null, i;
+    for (i = 0; i < 400; i++) {
+      var id = ids[Math.floor(rnd() * ids.length)], raw = make(id, rnd), r;
+      if (!raw) continue;
+      try { r = solve(id, raw); } catch (e) { continue; }
+      if (!r.ok || r.answer.join(" ").length > 220) continue;
+      r.raw = raw; last = r;
+      if (!seen || seen.indexOf(r.question) < 0) return r;
+    }
+    return last;
+  }
+  var order = Object.keys(T);
+  return { types: T, order: order, levels: LEVELS, solve: solve, practice: practice, parse: parse };
+})();
+if (typeof module !== "undefined") module.exports = Geo3D;
+
 </script>
 
 <script>
@@ -5687,6 +6250,224 @@
   });
 
 
+  /* ---------- 3D Mania ---------- */
+  var M3_COL = ["#FFC861", "#6FD3FF", "#FF8FA3"];
+  var m3Depth = 0, m3TitleWas = false, m3Level = "easy", m3Quiz = null, m3Built = false;
+  try { var m3L = localStorage.getItem("m3Level"); if (Geo3D.levels[m3L]) m3Level = m3L; } catch (e) {}
+  var M3_HATS = [["î", "\uE000"], ["ĵ", "\uE001"], ["k̂", "\uE002"]];
+  function m3Math(s) {
+    s = String(s).replace(/\b([abxyzndP])([123])\b/g, function (_, a, n) { return a + "₀₁₂₃".charAt(+n); });
+    M3_HATS.forEach(function (h) { s = s.split(h[0]).join(h[1]); });
+    var i = s.indexOf(": "), head = "";
+    if (i > 0 && /^(Cartesian form|Vector form)$/.test(s.slice(0, i))) { head = '<div class="step-label">' + s.slice(0, i) + "</div>"; s = s.slice(i + 2); }
+    var h = head + pgMath(s);
+    M3_HATS.forEach(function (x) { h = h.split(x[1]).join('<b class="hat">' + x[0] + "</b>"); });
+    return h;
+  }
+
+  /* --- the picture: drawn only when something changes --- */
+  function m3View(host, sc) {
+    host.innerHTML = '<canvas class="m3-view" role="img" aria-label="3D picture of the question. Drag to turn it."></canvas><div class="m3-zoom"><button type="button" data-z="1.25" aria-label="Zoom in">＋</button><button type="button" data-z="0.8" aria-label="Zoom out">－</button><span class="m3-hint">Drag to turn</span><button type="button" data-z="0">Reset view</button></div><div class="m3-key"></div>';
+    var cv = host.querySelector("canvas"), key = host.querySelector(".m3-key"), names = [];
+    sc.lines.forEach(function (l) { if (l.l) names.push([M3_COL[l.c % 3], l.l]); });
+    sc.planes.forEach(function (p) { if (p.l) names.push([M3_COL[p.c % 3], p.l]); });
+    key.innerHTML = names.map(function (n) { return '<span><i style="background:' + n[0] + '"></i>' + escText(n[1]) + "</span>"; }).join("");
+    function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function at(p, t, d) { return [p[0] + t * d[0], p[1] + t * d[1], p[2] + t * d[2]]; }
+    /* what the picture is centred on */
+    var keys = sc.points.map(function (p) { return p.p; }).slice();
+    sc.lines.forEach(function (l) { keys.push(at(l.p, -dt(l.p, l.d) / dt(l.d, l.d), l.d)); });
+    sc.planes.forEach(function (p) { keys.push(at([0, 0, 0], p.d / dt(p.n, p.n), p.n)); });
+    keys.push([0, 0, 0]);
+    var lo = [0, 1, 2].map(function (i) { return Math.min.apply(null, keys.map(function (k) { return k[i]; })); });
+    var hi = [0, 1, 2].map(function (i) { return Math.max.apply(null, keys.map(function (k) { return k[i]; })); });
+    var mid = lo.map(function (v, i) { return (v + hi[i]) / 2; });
+    var R = Math.max(3, Math.max.apply(null, keys.map(function (k) { return Math.hypot(k[0] - mid[0], k[1] - mid[1], k[2] - mid[2]); })) * 1.35);
+    /* a plane cut by the box around the picture */
+    function cut(pl) {
+      var c = [], pts = [], i, j, n = pl.n;
+      for (i = 0; i < 8; i++) c.push([mid[0] + (i & 1 ? R : -R), mid[1] + (i & 2 ? R : -R), mid[2] + (i & 4 ? R : -R)]);
+      for (i = 0; i < 8; i++) for (j = 1; j < 8; j *= 2) if (!(i & j)) {
+        var a = c[i], b = c[i | j], fa = dt(n, a) - pl.d, fb = dt(n, b) - pl.d;
+        if (fa === 0) pts.push(a); if (fb === 0) pts.push(b);
+        if (fa * fb < 0) pts.push(at(a, fa / (fa - fb), [b[0] - a[0], b[1] - a[1], b[2] - a[2]]));
+      }
+      if (pts.length < 3) return [];
+      var m = [0, 1, 2].map(function (k) { return pts.reduce(function (s, p) { return s + p[k]; }, 0) / pts.length; });
+      var u = [pts[0][0] - m[0], pts[0][1] - m[1], pts[0][2] - m[2]], w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+      var ul = Math.hypot(u[0], u[1], u[2]), wl = Math.hypot(w[0], w[1], w[2]);
+      pts.sort(function (p, q) {
+        function ang(p) { var d = [p[0] - m[0], p[1] - m[1], p[2] - m[2]]; return Math.atan2(dt(d, w) / wl, dt(d, u) / ul); }
+        return ang(p) - ang(q);
+      });
+      return pts;
+    }
+    var polys = sc.planes.map(cut), yaw, pitch, zoom, raf = 0, W = 0, H = 0;
+    function reset() { yaw = -0.6; pitch = 0.42; zoom = 1; }
+    function draw() {
+      raf = 0;
+      if (!cv.isConnected || !cv.clientWidth) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (W !== cv.clientWidth || H !== cv.clientHeight) { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+      var g = cv.getContext("2d"), s = Math.min(W, H) / 2 / R * zoom, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round"; g.font = "600 13px Inter, system-ui, sans-serif";
+      /* z is up; turn about z, then tilt towards the viewer */
+      function pr(p) {
+        var x = p[0] - mid[0], y = p[1] - mid[1], z = p[2] - mid[2], a = x * cy - y * sy, b = x * sy + y * cy;
+        return [W / 2 + a * s, H / 2 - (z * cp + b * sp) * s];
+      }
+      function path(a, b, col, width, dash) { var p = pr(a), q = pr(b); g.beginPath(); g.setLineDash(dash || []); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.strokeStyle = col; g.lineWidth = width; g.stroke(); g.setLineDash([]); }
+      function label(t, p, col) { if (!t) return; var q = pr(p); g.fillStyle = "rgba(16,10,1,0.75)"; var w = g.measureText(t).width; g.fillRect(q[0] + 6, q[1] - 17, w + 6, 16); g.fillStyle = col; g.fillText(t, q[0] + 9, q[1] - 5); }
+      ["x", "y", "z"].forEach(function (nm, i) {
+        var a = [0, 0, 0], b = [0, 0, 0]; a[i] = mid[i] - R; b[i] = mid[i] + R;
+        a[i] = Math.min(a[i], 0); b[i] = Math.max(b[i], 0);
+        path(a, b, "rgba(216,191,140,0.45)", 1); label(nm, b, "#D8BF8C");
+      });
+      sc.planes.forEach(function (pl, k) {
+        var pts = polys[k]; if (!pts.length) return;
+        g.beginPath(); pts.forEach(function (p, i) { var q = pr(p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath();
+        g.fillStyle = M3_COL[pl.c % 3]; g.globalAlpha = 0.2; g.fill(); g.globalAlpha = 0.85; g.strokeStyle = M3_COL[pl.c % 3]; g.lineWidth = 1.2; g.stroke(); g.globalAlpha = 1;
+      });
+      sc.lines.forEach(function (l) {
+        var len = Math.sqrt(dt(l.d, l.d)), t0 = dt([mid[0] - l.p[0], mid[1] - l.p[1], mid[2] - l.p[2]], l.d) / (len * len);
+        path(at(l.p, t0 - R / len, l.d), at(l.p, t0 + R / len, l.d), M3_COL[l.c % 3], 2.6);
+      });
+      sc.segs.forEach(function (e) { path(e[0], e[1], "#FFFFFF", 2, [6, 5]); });
+      sc.points.forEach(function (p) {
+        var q = pr(p.p), col = p.hot ? "#FFFFFF" : "#FFE7B0";
+        g.beginPath(); g.arc(q[0], q[1], p.hot ? 5.5 : 4.5, 0, 7); g.fillStyle = col; g.fill();
+        label(p.l, p.p, col);
+      });
+    }
+    function later() { if (!raf) raf = requestAnimationFrame(draw); }
+    var down = {}, pinch = 0;
+    function gap() { var k = Object.keys(down); return k.length < 2 ? 0 : Math.hypot(down[k[0]][0] - down[k[1]][0], down[k[0]][1] - down[k[1]][1]); }
+    cv.addEventListener("pointerdown", function (e) { down[e.pointerId] = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} pinch = gap(); });
+    cv.addEventListener("pointermove", function (e) {
+      var o = down[e.pointerId]; if (!o) return;
+      var dx = e.clientX - o[0], dy = e.clientY - o[1]; down[e.pointerId] = [e.clientX, e.clientY];
+      if (Object.keys(down).length > 1) { var d = gap(); if (pinch && d) zoom = Math.min(5, Math.max(0.3, zoom * d / pinch)); pinch = d; }
+      else { yaw += dx * 0.01; pitch = Math.max(-1.5, Math.min(1.5, pitch + dy * 0.01)); }
+      later();
+    });
+    function up(e) { delete down[e.pointerId]; pinch = 0; }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    host.querySelector(".m3-zoom").addEventListener("click", function (e) {
+      var z = e.target.getAttribute("data-z"); if (z === null) return;
+      if (z === "0") reset(); else zoom = Math.min(5, Math.max(0.3, zoom * +z));
+      later();
+    });
+    cv.m3Redraw = later;
+    reset(); later();
+  }
+  window.addEventListener("resize", function () { Array.prototype.forEach.call(document.querySelectorAll(".m3-view"), function (c) { if (c.m3Redraw) c.m3Redraw(); }); });
+
+  function m3Solution(box, r) {
+    box.innerHTML =
+      '<div class="m3-card"><span class="m3-lab">Answer</span>' + r.answer.map(function (a) { return '<div class="m3-math m3-ans">' + m3Math(a) + "</div>"; }).join("") + '<p class="m3-ok">✓ Answer checked</p></div>' +
+      '<div class="m3-card"><span class="m3-lab">Steps</span><ol class="m3-steps">' + r.steps.map(function (s) { return '<li><div class="step-body">' + m3Math(s) + "</div></li>"; }).join("") + "</ol></div>" +
+      '<div class="m3-card"><span class="m3-lab">Picture</span><div class="m3-col m3-pic"></div></div>';
+    m3View(box.querySelector(".m3-pic"), r.scene);
+  }
+
+  /* --- solve --- */
+  var m3Vals = {};
+  function m3Fields(id, raw) {
+    var t = Geo3D.types[id], use = raw || m3Vals[id] || t.sample;
+    $("m3Fields").innerHTML = t.fields.map(function (f) {
+      var names = f.t === "plane" ? ["a (of x)", "b (of y)", "c (of z)", "d"] : f.t === "dir" ? ["a", "b", "c"] : ["x", "y", "z"];
+      return '<fieldset class="m3-field"><legend>' + escText(f.label) + (f.t === "plane" ? ": ax + by + cz = d" : "") + '</legend><div class="m3-boxes' + (f.t === "plane" ? " plane" : "") + '">' +
+        names.map(function (n, i) { return "<label>" + n + '<input type="text" autocomplete="off" data-k="' + f.k + '" value="' + escText(String(use[f.k][i])).replace(/"/g, "") + '" aria-label="' + escText(f.label + " " + n) + '"></label>'; }).join("") + "</div></fieldset>";
+    }).join("");
+    $("m3Err").hidden = true; $("m3Result").innerHTML = "";
+  }
+  function m3Raw() {
+    var raw = {};
+    Array.prototype.forEach.call($("m3Fields").querySelectorAll("input"), function (el) { (raw[el.getAttribute("data-k")] = raw[el.getAttribute("data-k")] || []).push(el.value); });
+    return raw;
+  }
+  function m3DoSolve() {
+    var id = $("m3Type").value, raw = m3Raw(), r;
+    m3Vals[id] = raw;
+    try { r = Geo3D.solve(id, raw); if (!r.ok) throw new Error("I could not confirm this answer, so I am not showing it. Try smaller numbers."); }
+    catch (e) { $("m3Err").textContent = e.message; $("m3Err").hidden = false; $("m3Result").innerHTML = ""; return; }
+    $("m3Err").hidden = true;
+    m3Solution($("m3Result"), r);
+  }
+
+  /* --- practice --- */
+  function m3Levels() { Array.prototype.forEach.call(document.querySelectorAll(".m3-level"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === m3Level)); }); }
+  function m3Generate() {
+    var day = today(), saved = null;
+    try { saved = JSON.parse(localStorage.getItem("m3Seen")); } catch (e) {}
+    if (!saved || saved.day !== day) saved = { day: day, q: m3Quiz && m3Quiz.day === day ? m3Quiz.seen : [] };
+    var r = Geo3D.practice(m3Level, saved.q);
+    saved.q.push(r.question);
+    try { localStorage.setItem("m3Seen", JSON.stringify(saved)); } catch (e) {}
+    m3Quiz = { r: r, day: day, seen: saved.q };
+    $("m3Quiz").innerHTML = '<div class="m3-card"><span class="m3-lab">' + escText(r.name) + '</span><div class="m3-math">' + m3Math(r.question) + '</div><button type="button" class="m3-go" id="m3Show">Show the solution</button></div><div class="m3-col" id="m3QuizSol"></div>';
+    $("m3Show").addEventListener("click", function () { this.hidden = true; m3Solution($("m3QuizSol"), r); });
+  }
+
+  /* --- formulas --- */
+  var M3_BOOK = [
+    ["Direction of a line", "dc2p", [["Direction ratios from two points", "x2 - x1, y2 - y1, z2 - z1"], ["Direction cosines", "l = a/sqrt(a^2 + b^2 + c^2), m = b/sqrt(a^2 + b^2 + c^2), n = c/sqrt(a^2 + b^2 + c^2)"], ["Always true", "l^2 + m^2 + n^2 = 1"]]],
+    ["Lines", "line2p", [["Point and direction (vector)", "r = a + λb"], ["Point and direction (Cartesian)", "(x - x1)/a = (y - y1)/b = (z - z1)/c"], ["Two points", "r = a + λ(b - a)"]]],
+    ["Planes", "plane3", [["Point and normal", "(r - a) · n = 0"], ["General form", "a x + b y + c z = d, with normal (a, b, c)"], ["Three points", "(r - a) · ((b - a) × (c - a)) = 0"], ["Through the meet of two planes", "P1 + λP2 = 0"]]],
+    ["Angles", "angLL", [["Two lines", "cos θ = |b1 · b2|/(|b1| |b2|)"], ["Two planes", "cos θ = |n1 · n2|/(|n1| |n2|)"], ["Line and plane", "sin θ = |b · n|/(|b| |n|)"]]],
+    ["Distances", "distPP", [["Point to plane", "|a x1 + b y1 + c z1 - d|/sqrt(a^2 + b^2 + c^2)"], ["Parallel planes", "|d1 - d2|/sqrt(a^2 + b^2 + c^2)"], ["Skew lines", "|(a2 - a1) · (b1 × b2)|/|b1 × b2|"], ["Parallel lines", "|(a2 - a1) × b|/|b|"]]],
+    ["Foot and image", "footP", [["Perpendicular from (x1, y1, z1) to a plane", "(x - x1)/a = (y - y1)/b = (z - z1)/c"], ["Image of a point A with foot F", "2F - A"]]],
+    ["Meeting and coplanar", "meetLL", [["Two lines are coplanar when", "(a2 - a1) · (b1 × b2) = 0"], ["Line meets a plane", "put the general point of the line into the plane"]]]
+  ];
+  function m3Build() {
+    if (m3Built) return;
+    m3Built = true;
+    var groups = {};
+    Geo3D.order.forEach(function (id) { var t = Geo3D.types[id]; (groups[t.group] = groups[t.group] || []).push('<option value="' + id + '">' + escText(t.name) + "</option>"); });
+    $("m3Type").innerHTML = Object.keys(groups).map(function (g) { return '<optgroup label="' + escText(g) + '">' + groups[g].join("") + "</optgroup>"; }).join("");
+    m3Fields($("m3Type").value);
+    $("m3Formulas").innerHTML = M3_BOOK.map(function (s) {
+      return '<div class="m3-card m3-form"><h3>' + s[0] + "</h3>" + s[2].map(function (f) { return '<div class="m3-row"><span>' + escText(f[0]) + '</span><span class="m3-math">' + m3Math(f[1]) + "</span></div>"; }).join("") + '<button type="button" class="m3-try" data-try="' + s[1] + '">Try it</button></div>';
+    }).join("");
+    m3Levels();
+  }
+
+  /* the address after # decides the screen, so the phone's Back button works */
+  function m3Route() {
+    var m = /^#3d(?:-(solve|practice|formulas))?$/.exec(location.hash), root = document.documentElement, on = root.hasAttribute("data-m3");
+    if (!m) {
+      if (!on) return;
+      root.removeAttribute("data-m3"); $("mania").hidden = true; m3Depth = 0;
+      if (m3TitleWas) showTitle(); else window.scrollTo(0, 0);
+      return;
+    }
+    if (!on) { m3TitleWas = !titleEl.hidden; if (m3TitleWas) hideTitle(); root.setAttribute("data-m3", ""); $("mania").hidden = false; }
+    var tab = m[1];
+    $("m3Home").hidden = !!tab; $("m3In").hidden = !tab;
+    if (tab) {
+      m3Build();
+      ["solve", "practice", "formulas"].forEach(function (t) { $("m3" + t.charAt(0).toUpperCase() + t.slice(1)).hidden = t !== tab; });
+      Array.prototype.forEach.call(document.querySelectorAll(".m3-tab"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === tab)); });
+      Array.prototype.forEach.call($("mania").querySelectorAll(".m3-view"), function (c) { if (c.m3Redraw) c.m3Redraw(); });
+    }
+    window.scrollTo(0, 0);
+  }
+  $("title3d").addEventListener("click", function () { m3Depth = 1; location.hash = "3d"; });
+  $("m3Exit").addEventListener("click", function () { if (m3Depth === 1) history.back(); else { location.replace("#"); m3Route(); } });
+  $("m3Home").addEventListener("click", function (e) { var b = e.target.closest("[data-m3]"); if (!b) return; m3Depth++; location.hash = "3d-" + b.getAttribute("data-m3"); });
+  $("m3Back").addEventListener("click", function () { if (m3Depth > 1) { m3Depth--; history.back(); } else location.replace("#3d"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".m3-tab"), function (b) { b.addEventListener("click", function () { location.replace("#3d-" + b.getAttribute("data-tab")); }); });
+  Array.prototype.forEach.call(document.querySelectorAll(".m3-level"), function (b) { b.addEventListener("click", function () { m3Level = b.getAttribute("data-level"); try { localStorage.setItem("m3Level", m3Level); } catch (e) {} m3Levels(); $("m3Quiz").innerHTML = ""; }); });
+  $("m3Type").addEventListener("change", function () { m3Fields(this.value); });
+  $("m3Form").addEventListener("submit", function (e) { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); m3DoSolve(); });
+  $("m3Gen").addEventListener("click", m3Generate);
+  $("m3Formulas").addEventListener("click", function (e) {
+    var id = e.target.getAttribute("data-try"); if (!id) return;
+    $("m3Type").value = id; m3Fields(id, Geo3D.types[id].sample); location.replace("#3d-solve");
+  });
+  window.addEventListener("hashchange", m3Route);
+
+
   /* live typeset preview of what is in the box */
   var pvEl = $("preview"), pvLast = null;
   function updatePreview() {
@@ -5725,6 +6506,7 @@
   ptEl.value = first.p || "0"; dirEl.value = first.d || "both";
   showTitle();
   d5Route(); /* the app may be reopened on a Daily 5 screen */
+  m3Route(); /* or in 3D Mania */
   later(function () {
     solve(readForm(), false);
     /* decode the section backgrounds now, not on the first tap */
