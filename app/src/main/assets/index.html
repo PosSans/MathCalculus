@@ -804,14 +804,53 @@
     return F(parseInt(a + b, 10), Math.pow(10, b.length));
   }
 
+  // Words the reader knows. Anything else is refused, never silently treated as a new letter.
+  const ALIAS = { cosec: "csc", arcsin: "asin", arccos: "acos", arctan: "atan", arccot: "acot", arcsec: "asec", arccosec: "acsc", arccsc: "acsc", acosec: "acsc", log: "ln" };
+  const NAMES = ["arccosec", "arcsin", "arccos", "arctan", "arccot", "arcsec", "arccsc", "acosec", "cosec", "asin", "acos", "atan", "acot", "asec", "acsc", "sqrt", "sin", "cos", "tan", "sec", "csc", "cot", "exp", "log", "ln", "abs"];
+  const INVERSE = { sin: "asin", cos: "acos", tan: "atan", cot: "acot", sec: "asec", csc: "acsc" };
+  function applyFn(name, a) {
+    if (name === "exp") return ["pow", ["var", "e"], a];
+    if (name === "sqrt") return ["pow", a, HALF];
+    if (name === "sec") return ["div", ONE, ["fn", "cos", a]];
+    if (name === "csc") return ["div", ONE, ["fn", "sin", a]];
+    if (name === "cot") return ["div", ["fn", "cos", a], ["fn", "sin", a]];
+    if (name === "asec") return ["fn", "acos", ["div", ONE, a]];
+    if (name === "acsc") return ["fn", "asin", ["div", ONE, a]];
+    if (name === "acot") return ["sub", ["div", ["var", "pi"], num(2)], ["fn", "atan", a]];
+    return ["fn", name, a];
+  }
+  // a run of letters such as "sinx", "xy" or "pix" is split into words the reader knows
+  function splitWord(w) {
+    if (w.length === 1) return [w];
+    const out = [];
+    let i = 0;
+    while (i < w.length) {
+      const rest = w.slice(i).toLowerCase();
+      const fn = NAMES.find((n) => rest.startsWith(n));
+      if (fn) { out.push(fn); i += fn.length; }
+      else if (rest.startsWith("pi")) { out.push("pi"); i += 2; }
+      else if ("xyteu".includes(w[i])) { out.push(w[i]); i += 1; }
+      else throw new Error('I don\'t know the word "' + w + '". Use sin, cos, tan, sec, cosec, cot, ln, exp, sqrt, or letters such as x and y.');
+    }
+    return out;
+  }
+  const isFn = (tk) => typeof tk === "string" && NAMES.indexOf(tk) >= 0;
+
   function parse(text) {
     const t = String(text)
       .replace(/\*\*/g, "^")
-      .replace(/(\d|\))\s*([A-Za-z(])/g, "$1*$2")            // 2x -> 2*x, )( -> )*(
-      .replace(/(?<![A-Za-z0-9_])([A-Za-z])\s*\(/g, "$1*(");  // x(x+1) -> x*(x+1)
+      .replace(/[·×⋅]/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/π/g, " pi ").replace(/√/g, " sqrt ")
+      .replace(/(\d)\.(?=\s*[A-Za-z(])/g, "$1*")              // 2.x -> 2*x
+      .replace(/([A-Za-z)])\s*\.\s*(?=[A-Za-z(])/g, "$1*");    // x.sin x -> x*sin x
     const toks = [];
-    const re = /\s*(\d+\.?\d*|\.\d+|[A-Za-z_][A-Za-z_0-9]*|[-+*\/^()])/y;
+    const re = /\s*(\d+\.?\d*|\.\d+|[A-Za-z]+|[-+*\/^()])/y;
     let pos = 0;
+    const push = (tk) => {
+      const prev = toks[toks.length - 1];
+      const operand = prev !== undefined && (prev === ")" || /^[\d.]/.test(prev) || (/^[A-Za-z]/.test(prev) && !isFn(prev)));
+      if (operand && (tk === "(" || /^[A-Za-z]/.test(tk))) toks.push("·"); // written side by side means multiply
+      toks.push(tk);
+    };
     while (pos < t.length) {
       re.lastIndex = pos;
       const m = re.exec(t);
@@ -819,7 +858,7 @@
         if (t.slice(pos).trim() === "") break;
         throw new Error("Couldn't read the expression: " + text);
       }
-      toks.push(m[1]);
+      if (/^[A-Za-z]/.test(m[1])) splitWord(m[1]).forEach(push); else push(m[1]);
       pos = re.lastIndex;
     }
     if (!toks.length) throw new Error("Type a function first, for example x^3 + 2x");
@@ -834,7 +873,7 @@
     }
     function term() {
       let a = unary();
-      while (peek() === "*" || peek() === "/") { const op = next(); a = [op === "*" ? "mul" : "div", a, unary()]; }
+      while (peek() === "*" || peek() === "·" || peek() === "/") { const op = next(); a = [op === "/" ? "div" : "mul", a, unary()]; }
       return a;
     }
     function unary() {
@@ -847,31 +886,50 @@
       if (peek() === "^") { next(); return ["pow", a, unary()]; }
       return a;
     }
+    function bracket() {
+      const a = expr();
+      if (next() !== ")") throw new Error("A closing bracket is missing");
+      return a;
+    }
+    function call(name) {
+      name = ALIAS[name] || name;
+      let raise = null;
+      if (peek() === "^") { // sin^2(x), sec^2 x, cos^-1(x)
+        next();
+        let neg = false;
+        if (peek() === "(") {
+          next(); raise = bracket();
+          if (INVERSE[name] && raise[0] === "neg" && raise[1][0] === "num" && raise[1][1].eq(F(1))) { name = INVERSE[name]; raise = null; }
+        }
+        else {
+          if (peek() === "-") { next(); neg = true; }
+          const n = next();
+          if (n === undefined || !/^[\d.]/.test(n)) throw new Error("Write the power as a number, for example sin^2(x)");
+          raise = num(decimal(n));
+          if (neg) {
+            if (n === "1" && INVERSE[name]) { name = INVERSE[name]; raise = null; }
+            else raise = ["neg", raise];
+          }
+        }
+        if (peek() === "·") next();
+      }
+      let arg;
+      if (peek() === "(") { next(); arg = bracket(); }
+      else { // no brackets: sin x, sin 2x, ln x
+        if (peek() === undefined) throw new Error("Put something after " + name + ", for example " + name + "(x)");
+        arg = unary();
+        while (peek() === "·" && !isFn(toks[i + 1]) && toks[i + 1] !== "(") { next(); arg = ["mul", arg, power()]; }
+      }
+      const v = applyFn(name, arg);
+      return raise ? ["pow", v, raise] : v;
+    }
     function atom() {
       const tk = next();
       if (tk === undefined) throw new Error("The expression ends too early");
       if (/^[\d.]/.test(tk)) return num(decimal(tk));
-      if (tk === "(") {
-        const a = expr();
-        if (next() !== ")") throw new Error("A closing bracket is missing");
-        return a;
-      }
-      if (/^[A-Za-z_]/.test(tk)) {
-        if (peek() === "(") {
-          next();
-          const a = expr();
-          if (next() !== ")") throw new Error("A closing bracket is missing");
-          if (tk === "exp") return ["pow", ["var", "e"], a];
-          if (tk === "sqrt") return ["pow", a, HALF];
-          if (tk === "sec") return ["div", ONE, ["fn", "cos", a]];
-          if (tk === "csc") return ["div", ONE, ["fn", "sin", a]];
-          if (tk === "cot") return ["div", ["fn", "cos", a], ["fn", "sin", a]];
-          const f = tk === "log" ? "ln" : tk;
-          if (FUNCS.has(f)) return ["fn", f, a];
-          throw new Error("Unsupported function " + tk + "(...). Try sin, cos, tan, ln, exp, sqrt, atan, asin, acos");
-        }
-        return ["var", tk];
-      }
+      if (tk === "(") return bracket();
+      if (isFn(tk)) return call(tk);
+      if (/^[A-Za-z]/.test(tk)) return ["var", tk];
       throw new Error('Unexpected "' + tk + '"');
     }
     const tree = expr();
@@ -1883,6 +1941,37 @@
         }
       }
     }
+    // mixed angles with powers, e.g. cos(3x) sin^2(x): turn the whole product into a sum
+    {
+      const fs = [...p.values()];
+      const ok = fs.every((f) => f.base[0] === "fn" && (f.base[1] === "sin" || f.base[1] === "cos") && linCoef(f.base[2], v) && f.ex.isInt && f.ex.n > 0 && same(f.base[2], simp(["mul", num(linCoef(f.base[2], v)), x])));
+      if (ok && fs.length >= 2 && new Set(fs.map((f) => key(f.base[2]))).size >= 2 && fs.reduce((a, f) => a + f.ex.n, 0) <= 8) {
+        // each term: co * cos(k x) or co * sin(k x)
+        let sum = [{ co: F(1), t: "cos", k: F(0) }];
+        for (const f of fs) for (let r = 0; r < f.ex.n; r++) {
+          const b = linCoef(f.base[2], v), T = f.base[1], out = [];
+          for (const a of sum) {
+            const h = a.co.mul(F(1, 2)), P = a.k.add(b), M = a.k.sub(b);
+            if (a.t === "cos" && T === "cos") out.push({ co: h, t: "cos", k: M }, { co: h, t: "cos", k: P });
+            else if (a.t === "sin" && T === "sin") out.push({ co: h, t: "cos", k: M }, { co: h.neg(), t: "cos", k: P });
+            else if (a.t === "sin") out.push({ co: h, t: "sin", k: P }, { co: h, t: "sin", k: M });
+            else out.push({ co: h, t: "sin", k: P }, { co: h.neg(), t: "sin", k: M });
+          }
+          const merged = new Map();
+          for (const q of out) {
+            if (q.k.sign() < 0) { q.k = q.k.neg(); if (q.t === "sin") q.co = q.co.neg(); }
+            if (q.k.n === 0 && q.t === "sin") continue;
+            const id = q.t + q.k.n + "/" + q.k.d, old = merged.get(id);
+            if (old) old.co = old.co.add(q.co); else merged.set(id, q);
+          }
+          sum = [...merged.values()].filter((q) => q.co.n !== 0);
+        }
+        const parts = sum.map((q) => (q.k.n === 0 ? num(q.co) : ["mul", num(q.co), ["fn", q.t, ["mul", num(q.k), x]]]));
+        const whole = simp(parts.reduce((a, b) => ["add", a, b]));
+        steps.push(`Product-to-sum identities: ${s(e)} = ${s(whole)}`);
+        return integrate(whole, v, steps, depth + 1);
+      }
+    }
     // powers of sin, cos, tan of the plain variable
     let m = 0, n = 0, t = 0;
     for (const { base, ex } of p.values()) {
@@ -1895,7 +1984,7 @@
     if (t !== 0 && m === 0 && n === 0 && t >= 2) {
       const rest = pw(tanx, t - 2);
       const re = simp(["sub", ["div", rest, ["pow", cosx, num(2)]], rest]);
-      steps.push(`Trig identity: tan(${v})^2 = 1/cos(${v})^2 - 1, so tan(${v})^${t} = tan(${v})^${t - 2}*(1/cos(${v})^2 - 1)`);
+      steps.push(t === 2 ? `Trig identity: tan(${v})^2 = sec(${v})^2 - 1` : `Trig identity: tan(${v})^2 = sec(${v})^2 - 1, so tan(${v})^${t} = tan(${v})^${t - 2}*(sec(${v})^2 - 1)`);
       return integrate(re, v, steps, depth + 1);
     }
     if (t !== 0) { m += t; n -= t; }
@@ -2115,9 +2204,41 @@
     }
     if (q.sign() > 0) {
       const sr = rootExpr(r.neg());
-      steps.push(`Standard form: ∫ 1/(${v}*sqrt(${s(B)})) d${v} = (1/sqrt(${fracText(r.neg())})) * atan(sqrt(${s(B)})/sqrt(${fracText(r.neg())}))`);
+      const k = fracText(r.neg());
+      steps.push(k === "1" ? `Standard form: ∫ 1/(${v}*sqrt(${s(B)})) d${v} = atan(sqrt(${s(B)}))` : `Standard form: ∫ 1/(${v}*sqrt(${s(B)})) d${v} = (1/sqrt(${k})) * atan(sqrt(${s(B)})/sqrt(${k}))`);
       return simp(["div", ["fn", "atan", ["div", sq, sr]], sr]);
     }
+    return null;
+  }
+
+  // x^m times (q x^2 + r)^(n/2): the forms usually done by trig substitution
+  function tryPowerTimesRadical(p, v, steps, depth) {
+    let m = 0, B = null, n = 0;
+    for (const f of p.values()) {
+      if (same(f.base, ["var", v]) && f.ex.isInt) m = f.ex.n;
+      else if (!B && [F(1, 2), F(-1, 2), F(3, 2), F(-3, 2)].some((k) => f.ex.eq(k)) && quadQR(f.base, v)) { B = f.base; n = Math.round(f.ex.toNumber() * 2); }
+      else return null;
+    }
+    if (!B) return null;
+    const { q, r } = quadQR(B, v), x = ["var", v], Bs = s(B);
+    const root = ["pow", B, HALF];
+    const go = (mm, nn) => integrate(buildProduct(F(1), mulParts(["mul", ["pow", x, num(mm)], ["pow", B, num(F(nn, 2))]]).p), v, steps, depth + 1);
+    const say = (how) => steps.push(how);
+    const N = (k) => num(k);
+    if (m === -1 && n === -1) return tryInvXRadical(p, v, steps);
+    if (m === 0 && (n === 1 || n === -1)) return tryQuadraticRadical(p, v, steps, depth);
+    if (m === -1 && n === 1) {
+      say(`Multiply top and bottom by sqrt(${Bs}): sqrt(${Bs})/${v} = (${fracText(q)})*${v}/sqrt(${Bs}) + (${fracText(r)})/(${v}*sqrt(${Bs}))`);
+      return simp(["add", root, ["mul", N(r), go(-1, -1)]]);
+    }
+    if (m === -2 && n === -1) { say(`Substitution: put ${v} = 1/t. This gives ∫ 1/(${v}^2*sqrt(${Bs})) d${v} = -sqrt(${Bs})/((${fracText(r)})*${v})`); return simp(["neg", ["div", root, ["mul", N(r), x]]]); }
+    if (m === -2 && n === 1) { say(`By parts with u = sqrt(${Bs}) and dv = d${v}/${v}^2`); return simp(["add", ["neg", ["div", root, x]], ["mul", N(q), go(0, -1)]]); }
+    if (m === -3 && n === -1) { say(`Reduction formula for ∫ 1/(${v}^3*sqrt(${Bs})) d${v}`); return simp(["sub", ["neg", ["div", root, ["mul", N(r.mul(F(2))), pw(x, 2)]]], ["mul", N(q.div(r.mul(F(2)))), go(-1, -1)]]); }
+    if (m === -3 && n === 1) { say(`By parts with u = sqrt(${Bs}) and dv = d${v}/${v}^3`); return simp(["add", ["neg", ["div", root, ["mul", N(F(2)), pw(x, 2)]]], ["mul", N(q.div(F(2))), go(-1, -1)]]); }
+    if (m === -4 && n === 1) { say(`Substitution: put ${v} = 1/t, then use the power rule`); return simp(["neg", ["div", ["pow", B, N(F(3, 2))], ["mul", N(r.mul(F(3))), pw(x, 3)]]]); }
+    if (m === 0 && n === -3) { say(`Standard form (trig substitution): ∫ 1/(${Bs})^(3/2) d${v} = ${v}/((${fracText(r)})*sqrt(${Bs}))`); return simp(["div", x, ["mul", N(r), root]]); }
+    if (m === 2 && n === -3) { say(`Split: ${v}^2 = ((${Bs}) - (${fracText(r)}))/(${fracText(q)})`); return simp(["div", ["sub", go(0, -1), ["mul", N(r), go(0, -3)]], N(q)]); }
+    if (m === 0 && n === 3) { say(`Reduction formula: ∫ (${Bs})^(3/2) d${v} = ${v}*(${Bs})^(3/2)/4 + (${fracText(r.mul(F(3, 4)))})*∫ sqrt(${Bs}) d${v}`); return simp(["add", ["div", ["mul", x, ["pow", B, N(F(3, 2))]], N(F(4))], ["mul", N(r.mul(F(3, 4))), go(0, 1)]]); }
     return null;
   }
 
@@ -2468,6 +2589,7 @@
   }
 
   const activeKeys = new Set();
+  let deadline = Infinity; // no input may freeze the phone
   function integrate(e0, v, steps, depth) {
     // an expression already being worked on higher up means we are going round in circles
     const k0 = v + "|" + key(simp(e0));
@@ -2477,7 +2599,7 @@
     finally { activeKeys.delete(k0); }
   }
   function integrateInner(e0, v, steps, depth) {
-    if (++work > 12000 || depth > 14) giveUp();
+    if (++work > 12000 || depth > 14 || Date.now() > deadline) giveUp();
     const e = simp(e0);
     const x = ["var", v];
     const I = (q) => "∫ " + s(q) + " d" + v;
@@ -2504,6 +2626,8 @@
     }
     const direct = tableIntegral(p, v, x);
     if (direct) { steps.push(direct[0]); return direct[1]; }
+    const viaPR = attempt(steps, () => tryPowerTimesRadical(p, v, steps, depth));
+    if (viaPR) return viaPR;
     const viaSub = trySubstitution(e, v, steps, depth);
     if (viaSub) return viaSub;
     const viaPf = tryPartialFractions(e, v, steps, depth);
@@ -2647,6 +2771,142 @@
     };
   }
 
+  // Exam identities: square roots that are perfect squares, and inverse trig of a trig expression
+  const hasTrig = (e) => Array.isArray(e) && ((e[0] === "fn" && (e[1] === "sin" || e[1] === "cos" || e[1] === "tan")) || e.slice(1).some(hasTrig));
+  // write a product of sin, cos and their reciprocals as powers: sec^2/cosec^2 -> sin^2 cos^-2
+  function trigMonomial(e) {
+    if (e[0] === "num") return e[1].eq(F(1)) ? { s: 0, c: 0, arg: null } : null;
+    if (e[0] === "fn" && (e[1] === "sin" || e[1] === "cos" || e[1] === "tan")) return { s: e[1] === "cos" ? 0 : 1, c: e[1] === "cos" ? 1 : e[1] === "tan" ? -1 : 0, arg: e[2] };
+    if (e[0] === "mul" || e[0] === "div") {
+      const a = trigMonomial(e[1]), b = trigMonomial(e[2]), k = e[0] === "div" ? -1 : 1;
+      if (!a || !b || (a.arg && b.arg && !same(a.arg, b.arg))) return null;
+      return { s: a.s + k * b.s, c: a.c + k * b.c, arg: a.arg || b.arg };
+    }
+    if (e[0] === "pow" && e[2][0] === "num" && e[2][1].isInt) {
+      const a = trigMonomial(e[1]);
+      return a && { s: a.s * e[2][1].n, c: a.c * e[2][1].n, arg: a.arg };
+    }
+    return null;
+  }
+  function identities(tree, v, definite, range) {
+    const notes = [];
+    let scale = null, absOf = null;
+    const m = trigMonomial(tree);
+    if (m && m.arg && m.s !== 0 && m.s === -m.c && tree[0] !== "fn") {
+      const tan = ["fn", "tan", m.arg];
+      const t2 = m.s > 0 ? (m.s === 1 ? tan : ["pow", tan, num(m.s)]) : ["pow", ["div", ["fn", "cos", m.arg], ["fn", "sin", m.arg]], num(-m.s)];
+      if (!same(t2, tree)) return { tree: t2, notes: [`Rewrite in sin and cos: ${pretty(s(tree))} = ${s(t2)}`], scale, absOf };
+    }
+    const at = (e, x) => ev(e, envAt(v, x));
+    function walk(e, top) {
+      if (e[0] === "num" || e[0] === "var") return e;
+      if (e[0] === "neg") return ["neg", walk(e[1])];
+      if (e[0] === "fn") {
+        const inv = e[1] === "asin" || e[1] === "acos" || e[1] === "atan";
+        if (inv && hasTrig(e[2]) && hasVar(e[2], v)) { const r = linearForm(e); if (r) return r; }
+        return ["fn", e[1], walk(e[2])];
+      }
+      if (e[0] === "pow" && same(e[2], HALF)) { const r = squareRoot(e, top); if (r) return r; }
+      return [e[0], walk(e[1]), walk(e[2])];
+    }
+    // is the whole expression really a + b*x ? (checked at many points)
+    function linearForm(e) {
+      const lo = range ? range[0] : 0.05, hi = range ? range[1] : 0.7;
+      const pts = [];
+      for (let k = 0; k <= 12; k++) pts.push(lo + (hi - lo) * (0.013 + 0.974 * k / 12));
+      const y = pts.map((x) => at(e, x));
+      if (y.some((q) => !isFinite(q))) return null;
+      const b = (y[12] - y[0]) / (pts[12] - pts[0]), a = y[0] - b * pts[0];
+      if (y.some((q, k) => Math.abs(q - a - b * pts[k]) > 1e-9)) return null;
+      const bq = Math.round(b * 4), aq = Math.round(a * 4 / Math.PI);
+      if (Math.abs(b * 4 - bq) > 1e-7 || Math.abs(a * 4 / Math.PI - aq) > 1e-7) return null;
+      const out = simp(["add", ["mul", num(F(aq, 4)), ["var", "pi"]], ["mul", num(F(bq, 4)), ["var", v]]]);
+      notes.push(`Simplify with trig identities: ${s(e)} = ${s(out)} ${range ? "over the whole interval" : "for x in the principal range (near 0 < x < 0.7)"}`);
+      return out;
+    }
+    function squareRoot(e, top) {
+      const ts = terms(e[1]);
+      if (ts.length !== 2) return null;
+      let one = null, trig = null, sign = 1;
+      for (const [sg, q] of ts) {
+        if (q[0] === "num" && q[1].eq(F(1)) && sg > 0) one = q;
+        else if (q[0] === "fn" && (q[1] === "sin" || q[1] === "cos")) { trig = q; sign = sg; }
+      }
+      if (!one || !trig || !linCoef(trig[2], v)) return null;
+      const half = simp(["div", trig[2], num(2)]);
+      const S = ["fn", "sin", half], C = ["fn", "cos", half];
+      let g, k = null;
+      if (trig[1] === "sin") g = sign > 0 ? ["add", S, C] : ["sub", C, S];
+      else { g = sign > 0 ? C : S; k = ["pow", num(2), HALF]; }
+      const whole = k ? `${s(k)}*|${s(g)}|` : `|${s(g)}|`;
+      if (definite && !top) { // inside a bigger expression: only safe if the sign never changes
+        const sg = signsOn(g, v, range);
+        if (sg.cuts.length) return null;
+        g = sg.first < 0 ? ["neg", g] : g;
+      }
+      notes.push(`Perfect square: ${s(e[1])} = ${k ? "2*" : ""}(${s(g)})^2, so sqrt(${s(e[1])}) = ${definite ? whole : s(k ? ["mul", k, g] : g)}` + (definite ? "" : `  (taking ${s(g)} ≥ 0, as at small positive x)`));
+      if (top) { scale = k; if (definite) absOf = g; return g; }
+      return k ? ["mul", k, g] : g;
+    }
+    const out = walk(tree, true);
+    return { tree: notes.length ? simp(out) : tree, notes, scale, absOf };
+  }
+  // where does g change sign between the two limits?
+  function signsOn(g, v, range) {
+    const [lo, hi] = range || [0, 0], at = (x) => ev(g, envAt(v, x)), cuts = [];
+    const N = 4000, step = (hi - lo) / N;
+    let prevX = lo + step * 0.5, prev = at(prevX);
+    const first = Math.sign(prev);
+    for (let k = 1; k < N; k++) {
+      const x = lo + step * (k + 0.5), y = at(x);
+      if (y * prev < 0 || y === 0) {
+        let a = prevX, b = x;
+        for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (at(a) * at(c) <= 0) b = c; else a = c; }
+        if (!cuts.length || Math.abs(cuts[cuts.length - 1] - a) > step) cuts.push(a);
+      }
+      if (y !== 0) { prev = y; prevX = x; }
+    }
+    return { first, cuts };
+  }
+  // ∫ k*|g| between limits: split where g changes sign
+  function solveSignSplit(tree, id, v, lowerText, upperText, steps) {
+    const lo = parseBound(lowerText, "The lower limit"), hi = parseBound(upperText, "The upper limit");
+    const G = simp(integrate(id.absOf, v, steps, 0));
+    const Gv = (x) => ev(G, envAt(v, x));
+    const a = Math.min(lo.val, hi.val), b = Math.max(lo.val, hi.val), dir = lo.val <= hi.val ? 1 : -1;
+    const sg = signsOn(id.absOf, v, [a, b]);
+    const ends = [a].concat(sg.cuts, [b]);
+    const k = id.scale ? ev(id.scale, envAt(v, 0)) : 1;
+    let total = 0;
+    for (let i = 0; i + 1 < ends.length; i++) total += Math.abs(Gv(ends[i + 1]) - Gv(ends[i]));
+    const value = dir * k * total;
+    if (!isFinite(value)) throw new Error(IMPROPER);
+    let check = 0;
+    const N = 4000, h = (b - a) / N;
+    for (let i = 0; i < N; i++) check += ev(tree, envAt(v, a + h * (i + 0.5))) * h;
+    const name = (x) => { const q = x / Math.PI * 4; return Math.abs(q - Math.round(q)) < 1e-6 ? s(simp(["mul", num(F(Math.round(q), 4)), ["var", "pi"]])) : numStr(x); };
+    steps.push(`Antiderivative of ${s(id.absOf)}: G(${v}) = ${s(G)}`);
+    steps.push(sg.cuts.length ? `The expression inside | | changes sign at ${v} = ${sg.cuts.map(name).join(", ")}, so split there and make every piece positive` : `The expression inside | | keeps one sign on this interval`);
+    const answer = prettyNumber(value);
+    steps.push(`Value: ${answer}`);
+    return { variable: v, problem: s(tree), steps, f: (x) => ev(tree, envAt(v, x)), F: (x) => k * Gv(x), kind: "definite", answer, value, verified: Math.abs(check * dir - value) <= 1e-4 * Math.max(1, Math.abs(value)) };
+  }
+
+  // after an identity, check the answer only where the identity and the question agree
+  function verifyOn(orig, Fx, v) {
+    let tried = 0, ok = 0;
+    const h = 1e-6;
+    for (const x0 of [0.08, 0.17, 0.29, 0.37, 0.51, 0.66]) {
+      const numeric = (ev(Fx, envAt(v, x0 + h)) - ev(Fx, envAt(v, x0 - h))) / (2 * h), want = ev(orig, envAt(v, x0));
+      if (!isFinite(numeric) || !isFinite(want)) continue;
+      tried++;
+      if (Math.abs(numeric - want) <= 1e-4 * Math.max(1, Math.abs(want))) ok++;
+    }
+    return tried === 0 ? null : ok === tried;
+  }
+
+  // show sec and cosec the way they were typed
+  const pretty = (q) => q.replace(/\(1\/cos\(([^()]*)\)\)/g, "sec($1)").replace(/\(1\/sin\(([^()]*)\)\)/g, "cosec($1)");
   function solveIntegral(text, lowerText, upperText) {
     const hasLo = lowerText !== undefined && lowerText !== null && String(lowerText).trim() !== "";
     const hasHi = upperText !== undefined && upperText !== null && String(upperText).trim() !== "";
@@ -2655,13 +2915,27 @@
     const v = pickVar(tree);
     const steps = [];
     work = 0;
-    if (hasLo && /"abs"/.test(JSON.stringify(tree))) return solveAbsDefinite(tree, v, lowerText, upperText);
-    const Fx = simp(integrate(tree, v, steps, 0));
+    deadline = Date.now() + 2500;
+    let range = null;
+    if (hasLo) {
+      const lo0 = parseBound(lowerText, "The lower limit").val, hi0 = parseBound(upperText, "The upper limit").val;
+      if (lo0 !== hi0) range = [Math.min(lo0, hi0), Math.max(lo0, hi0)];
+    }
+    const id = identities(tree, v, hasLo, range);
+    if (id.absOf) return solveSignSplit(tree, id, v, lowerText, upperText, id.notes.concat(steps));
+    if (hasLo && /"abs"/.test(JSON.stringify(id.tree))) {
+      const res = solveAbsDefinite(id.tree, v, lowerText, upperText);
+      if (id.notes.length) { res.steps.unshift(...id.notes); res.problem = s(tree); res.f = (x) => ev(tree, envAt(v, x)); }
+      return res;
+    }
+    steps.push(...id.notes);
+    let Fx = simp(integrate(id.tree, v, steps, 0));
+    if (id.scale) { Fx = ["mul", id.scale, Fx]; steps.push(`Multiply by the constant ${s(id.scale)}`); }
     const f = (x) => ev(tree, envAt(v, x));
     const Ff = (x) => ev(Fx, envAt(v, x));
-    const base = { variable: v, problem: s(tree), steps, f, F: Ff };
+    const base = { variable: v, problem: pretty(s(tree)), steps, f, F: Ff };
     if (!hasLo) {
-      return Object.assign(base, { kind: "indefinite", answer: s(Fx) + " + C", verified: verifyAntiderivative(tree, Fx, v) });
+      return Object.assign(base, { kind: "indefinite", answer: s(Fx) + " + C", verified: id.notes.length ? verifyOn(tree, Fx, v) : verifyAntiderivative(tree, Fx, v) });
     }
     const lo = parseBound(lowerText, "The lower limit");
     const hi = parseBound(upperText, "The upper limit");
@@ -6415,7 +6689,7 @@ if (typeof module !== "undefined") module.exports = Geo3D;
     ["Lines", "line2p", [["Point and direction (vector)", "r = a + λb"], ["Point and direction (Cartesian)", "(x - x1)/a = (y - y1)/b = (z - z1)/c"], ["Two points", "r = a + λ(b - a)"]]],
     ["Planes", "plane3", [["Point and normal", "(r - a) · n = 0"], ["General form", "a x + b y + c z = d, with normal (a, b, c)"], ["Three points", "(r - a) · ((b - a) × (c - a)) = 0"], ["Through the meet of two planes", "P1 + λP2 = 0"]]],
     ["Angles", "angLL", [["Two lines", "cos θ = |b1 · b2|/(|b1| |b2|)"], ["Two planes", "cos θ = |n1 · n2|/(|n1| |n2|)"], ["Line and plane", "sin θ = |b · n|/(|b| |n|)"]]],
-    ["Distances", "distPP", [["Point to plane", "|a x1 + b y1 + c z1 - d|/sqrt(a^2 + b^2 + c^2)"], ["Parallel planes", "|d1 - d2|/sqrt(a^2 + b^2 + c^2)"], ["Skew lines", "|(a2 - a1) · (b1 × b2)|/|b1 × b2|"], ["Parallel lines", "|(a2 - a1) × b|/|b|"]]],
+    ["Distances", "distPP", [["Point to plane", "|a x1 + b y1 + c z1 - d|/sqrt(a^2 + b^2 + c^2)"], ["Parallel planes with the same a, b, c", "|d1 - d2|/sqrt(a^2 + b^2 + c^2)"], ["Skew lines", "|(a2 - a1) · (b1 × b2)|/|b1 × b2|"], ["Parallel lines", "|(a2 - a1) × b|/|b|"]]],
     ["Foot and image", "footP", [["Perpendicular from (x1, y1, z1) to a plane", "(x - x1)/a = (y - y1)/b = (z - z1)/c"], ["Image of a point A with foot F", "2F - A"]]],
     ["Meeting and coplanar", "meetLL", [["Two lines are coplanar when", "(a2 - a1) · (b1 × b2) = 0"], ["Line meets a plane", "put the general point of the line into the plane"]]]
   ];
